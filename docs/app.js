@@ -288,143 +288,50 @@ if (!location.hash && (q.value || year.value || topic.value || withCode.checked)
   });
 }
 
-// The field is a plain SVG when scripts or motion are disabled.
-function bringGridToLife(field) {
-  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+// Wait for a deliberate pause. Moving across the figure does not paint a trail.
+function setupField(field) {
+  const enabled = matchMedia('(any-hover: hover) and (prefers-reduced-motion: no-preference)');
   const rows = field.children.length;
   const cols = field.firstElementChild.children.length;
-  const cells = Array.from(field.querySelectorAll('rect'), (node, i) => ({
-    node, x: i % cols, y: Math.floor(i / cols),
-    home: node.getAttribute('class') || ''
-  }));
-  const clamp = (x, max) => Math.max(1, Math.min(max - 2, Math.round(x)));
-  let visible = false, active = false, frame = 0, timer = 0, release = 0;
-  let previous = [], animations = [], tick = 0, pointerX, pointerY;
+  let timer, anchor, tinted = [];
 
-  function cancelIdle() {
+  function clear() {
     clearTimeout(timer);
-    for (const a of animations) a.cancel();
-    animations = [];
+    for (const tile of tinted) tile.style.removeProperty('--tint');
+    tinted = [];
+    anchor = null;
   }
-
-  // Leave long, fully still intervals between small, localized gestures.
-  function rest(delay = 5400 + Math.random() * 3400) {
-    if (!visible || !motion.matches || document.hidden || active) return;
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      animations = [];
-      const wink = tick++ % 3 === 0;
-      const originX = wink ? cols >> 1 : 3 + Math.random() * (cols - 7);
-      const originY = wink ? rows >> 1 : 2 + Math.random() * (rows - 5);
-      for (const {node, x, y, home} of cells) {
-        if (home) {
-          if (wink && home === 'spark') {
-            animations.push(node.animate([
-              {transform: 'none'},
-              {transform: 'translate(-16px,16px) scale(.86)', offset: .36},
-              {transform: 'translate(-16px,16px)', offset: .57},
-              {transform: 'none'}
-            ], {duration: 1640, easing: 'cubic-bezier(.42,0,.28,1)'}));
-          }
-          continue;
-        }
-        const d = Math.hypot(x - originX, y - originY);
-        if (d > 4.4) continue;
-        const strength = 1 - d / 4.5;
-        animations.push(node.animate([
-          {transform: 'none', opacity: 1},
-          {transform: 'translateY(' + (-3.2 * strength) + 'px) scale(' + (1 - .27 * strength) + ')',
-           opacity: 1 - .48 * strength, offset: .43},
-          {transform: 'none', opacity: 1}
-        ], {delay: (wink ? 250 : 0) + 97 * d, duration: 980, easing: 'ease-in-out'}));
-      }
-      rest();
-    }, delay);
-  }
-
-  function setRole(cell, role) {
-    if (cell.node.classList.value !== role) cell.node.classList.value = role;
-  }
-
-  // Re-form the mark around the nearest grid cell, keeping the pointer in its empty center.
-  function follow() {
-    frame = 0;
+  function illuminate(x, y) {
     const box = field.getBoundingClientRect();
-    if (!box.width || !box.height) return;
-    const px = (pointerX - box.left) / box.width * cols - .5;
-    const py = (pointerY - box.top) / box.height * rows - .5;
-    const cx = clamp(px, cols), cy = clamp(py, rows);
-    const nearby = [];
-    for (const cell of cells) {
-      const dx = cell.x - cx, dy = cell.y - cy;
-      const distance = Math.hypot(dx, dy);
-      if (distance > 4.75 && !cell.home) continue;
-      nearby.push(cell);
-      const inside = Math.max(Math.abs(dx), Math.abs(dy)) < 2;
-      const role = !inside ? '' : !dx && !dy ? 'gap' : dx === 1 && dy === -1 ? 'spark' : 'ink';
-      setRole(cell, role);
-      const k = Math.max(0, 1 - distance / 4.75);
-      const push = inside ? 0 : k * 4.2 / distance;
-      const tx = inside ? Math.max(-.5, Math.min(.5, px - cx)) * 3 : dx * push;
-      const ty = inside ? Math.max(-.5, Math.min(.5, py - cy)) * 3 : dy * push;
-      const size = inside ? 1.07 : 1 - .35 * k;
-      cell.node.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + size + ')';
-    }
-    for (const cell of previous) {
-      if (!nearby.includes(cell)) restoreCell(cell);
-    }
-    previous = nearby;
-  }
-
-  function restoreCell(cell) {
-    setRole(cell, cell.home);
-    cell.node.style.removeProperty('transform');
-  }
-
-  function hover(e) {
-    if (!motion.matches || !e.isPrimary || (e.pointerType === 'touch' && e.type !== 'pointerdown')) return;
-    if (!active) {
-      cancelIdle();
-      active = true;
-      field.classList.add('awake');
-    }
-    pointerX = e.clientX;
-    pointerY = e.clientY;
-    if (!frame) frame = requestAnimationFrame(follow);
-    if (e.pointerType === 'touch') {
-      clearTimeout(release);
-      release = setTimeout(home, 950);
+    if (!box.width || !box.height || !enabled.matches) return;
+    const cx = (x - box.left) / box.width * cols - .5;
+    const cy = (y - box.top) / box.height * rows - .5;
+    if (cx < -.5 || cy < -.5 || cx > cols - .5 || cy > rows - .5) return;
+    for (let r = Math.max(0, Math.ceil(cy - 2.2)); r <= Math.min(rows - 1, cy + 2.2); r++) {
+      for (let c = Math.max(0, Math.ceil(cx - 2.2)); c <= Math.min(cols - 1, cx + 2.2); c++) {
+        const weight = 1 - ((cx - c) ** 2 + (cy - r) ** 2) / 4.84;
+        if (weight <= .14) continue;
+        const tile = field.children[r].children[c];
+        tile.style.setProperty('--tint', Math.round(37 * weight ** 2) + '%');
+        tinted.push(tile);
+      }
     }
   }
-
-  function home() {
-    clearTimeout(release);
-    cancelAnimationFrame(frame);
-    frame = 0;
-    active = false;
-    field.classList.remove('awake');
-    for (const cell of previous) restoreCell(cell);
-    previous = [];
-    rest();
-  }
-
-  function reset() {
-    cancelIdle();
-    home();
-  }
-
-  field.addEventListener('pointermove', hover, {passive: true});
-  field.addEventListener('pointerdown', hover, {passive: true});
-  field.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') home(); });
-  field.addEventListener('pointercancel', home);
-  window.addEventListener('blur', home);
-  document.addEventListener('visibilitychange', reset);
-  motion.addEventListener('change', reset);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    if (visible) rest(tick ? undefined : 1900);
-    else reset();
-  }).observe(field);
+  field.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch' || !enabled.matches) return;
+    const x = e.clientX, y = e.clientY;
+    if (anchor && Math.hypot(x - anchor.x, y - anchor.y) < (tinted.length ? 15 : 4)) return;
+    clear();
+    anchor = {x, y};
+    timer = setTimeout(() => illuminate(x, y), 170);
+  }, {passive: true});
+  field.addEventListener('pointerleave', clear);
+  field.addEventListener('pointercancel', clear);
+  window.addEventListener('blur', clear);
+  window.addEventListener('scroll', clear, {passive: true});
+  window.addEventListener('resize', clear);
+  document.addEventListener('visibilitychange', clear);
+  enabled.addEventListener('change', clear);
 }
 const field = document.querySelector('.figure');
-if (field && 'IntersectionObserver' in window && Element.prototype.animate) bringGridToLife(field);
+if (field && 'registerProperty' in CSS && CSS.supports('fill', 'color-mix(in srgb, red, blue)')) setupField(field);

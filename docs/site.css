@@ -62,14 +62,13 @@ header svg.mark { width: 30px; height: 30px; stroke: none; fill: currentColor; o
   --secondary: #aaadb7;
   --separator: #3b3e46;
   --tile-0: #212327;
-  --tile-1: #282a2f;
+  --tile-1: #282b30;
   --tile-2: #303339;
-  --tile-3: #393c43;
-  --tile-4: #43464e;
-  --tile-5: #50535c;
-  --tile-6: #5f636d;
-  --tile-7: #6d717c;
-  --mark: #cdd0d8;
+  --tile-3: #393c42;
+  --tile-4: #42464d;
+  --tile-5: #4b5059;
+  --tile-6: #555b65;
+  --tile-7: #626874;
 }
 [data-theme="dark"] ::selection { background: #364c8f; color: white }
 [data-theme="dark"] .menu { border-color: #383a41; box-shadow: 0 3px 7px #0002, 0 12px 28px -6px #0007 }
@@ -101,10 +100,19 @@ h1 span, footer b { color: var(--accent) }
 .primer { color: var(--secondary, #616571); margin-top: 20px; line-height: 1.65; font-size: clamp(14px,1.17vw,16px); max-width: 568px; text-wrap: pretty }
 .primer em { color: var(--detail, #424753); font-style: normal }
 .figure { width: 37%; height: auto; flex: none; overflow: visible; user-select: none; -webkit-tap-highlight-color: transparent }
-.figure rect { width: 10px; height: 10px; rx: .65px; transform-box: fill-box; transform-origin: center; pointer-events: none }
-.figure .ink { fill: var(--mark, #60646e) }
-.figure .spark { fill: var(--accent) }
-.figure .gap { opacity: 0 }
+.figure rect {
+  width: 11px; height: 11px; rx: 1.25px; pointer-events: none;
+  fill: var(--gray);
+  fill: color-mix(in srgb, var(--gray), var(--accent) var(--tint, 0%));
+}
+.figure .t0 { --gray: var(--tile-0, #eff0f2) }
+.figure .t1 { --gray: var(--tile-1, #e9ebee) }
+.figure .t2 { --gray: var(--tile-2, #e3e5e9) }
+.figure .t3 { --gray: var(--tile-3, #dadde2) }
+.figure .t4 { --gray: var(--tile-4, #d0d4db) }
+.figure .t5 { --gray: var(--tile-5, #c4cad2) }
+.figure .t6 { --gray: var(--tile-6, #b7bec9) }
+.figure .t7 { --gray: var(--tile-7, #abb4c1) }
 h2 { font-size: 27px; letter-spacing: -.047em; font-weight: 570; line-height: 1.2 }
 h2 small { display: inline-block; vertical-align: super; margin-left: .12em; color: var(--muted); font-weight: 460; font-size: 13px; letter-spacing: -.014em }
 .links { gap: 24px; font-weight: 490; font-size: 14px }

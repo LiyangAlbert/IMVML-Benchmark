@@ -57,10 +57,18 @@
   .menu { animation: reveal 145ms ease-out }
   @keyframes reveal { from { opacity: 0; transform: translateY(-3px) } }
   .menu button { transition: color 120ms, background-color 120ms }
-  .figure rect {
-    transition: fill 420ms ease-out, opacity 300ms ease-out, transform 550ms cubic-bezier(.2,.9,.27,1.3);
+  .figure rect { transition: --tint 390ms ease-out }
+  .figure g:nth-child(4) rect:where(:nth-child(16), :nth-child(18)),
+  .figure g:nth-child(8) rect:where(:nth-child(5), :nth-child(6)),
+  .figure g:nth-child(6) rect:where(:nth-child(11), :nth-child(13)) {
+    animation: soften 26s ease-in-out infinite;
   }
-  .figure.awake rect:is(.gap, .spark, .ink) {
-    transition-duration: 115ms, 130ms, 175ms;
+  .figure g:nth-child(4) rect { animation-delay: 2s }
+  .figure g:nth-child(8) rect { animation-delay: 11s }
+  .figure g:nth-child(6) rect { animation-delay: 19s }
+  @keyframes soften {
+    0%, 18%, 100% { opacity: 1 }
+    9% { opacity: .74 }
   }
 }
+@property --tint { syntax: '<percentage>'; initial-value: 0%; inherits: false }
