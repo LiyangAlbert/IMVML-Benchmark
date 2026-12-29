@@ -1,0 +1,6 @@
+/data/
+/Index/
+__pycache__/
+*.pyc
+*.part
+.DS_Store

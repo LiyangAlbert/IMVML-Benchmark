@@ -1,0 +1,308 @@
+{
+  "version": "datasets-v1.0",
+  "base_url": "https://github.com/LiyangAlbert/IMVML-Benchmark/releases/download/datasets-v1.0/",
+  "datasets": [
+    {
+      "id": "corel5k",
+      "name": "Corel5k",
+      "stem": "corel5k_six_view",
+      "samples": 4999,
+      "views": 6,
+      "labels": 260,
+      "dimensions": [
+        100,
+        1000,
+        512,
+        4096,
+        4096,
+        4096
+      ],
+      "feature_names": [
+        "DenseHue.hvecs",
+        "DenseSift.hvecs",
+        "Gist.fvec",
+        "Hsv.hvecs32",
+        "Rgb.hvecs32",
+        "Lab.hvecs32"
+      ],
+      "unlabeled_rows": 7,
+      "data": {
+        "file": "corel5k_six_view.mat",
+        "bytes": 27410112,
+        "sha256": "21db00c49606193a6ab5c37896761fa8630aa7e2d58a7d55eb4bcde009851eb9"
+      },
+      "splits": [
+        {
+          "seed": 1,
+          "lmr": 0.5,
+          "fmr": 0.5,
+          "counts": [
+            3399,
+            600,
+            1000
+          ],
+          "file": "corel5k_six_view_label_missing_rate_0.5_feature_missing_rate_0.5_seed_1.mat",
+          "bytes": 7210512,
+          "sha256": "a910a1001444ed654b0dcfe2ae9f55366117a0d1de8afa41649e08e8de8fe1bc"
+        },
+        {
+          "seed": 2,
+          "lmr": 0.5,
+          "fmr": 0.5,
+          "counts": [
+            3399,
+            600,
+            1000
+          ],
+          "file": "corel5k_six_view_label_missing_rate_0.5_feature_missing_rate_0.5_seed_2.mat",
+          "bytes": 7210512,
+          "sha256": "9842b72ba0ed82ef527a192ee4374d7b7b19ac7808246a404114ce46b711dd53"
+        },
+        {
+          "seed": 3,
+          "lmr": 0.5,
+          "fmr": 0.5,
+          "counts": [
+            3399,
+            600,
+            1000
+          ],
+          "file": "corel5k_six_view_label_missing_rate_0.5_feature_missing_rate_0.5_seed_3.mat",
+          "bytes": 7210512,
+          "sha256": "56aadcd5fc7d36af597eedabe65a4c8cfeee5b54d83a1154a777528f2ebe8b43"
+        }
+      ],
+      "index_zip": {
+        "file": "corel5k-index.zip",
+        "bytes": 861902,
+        "sha256": "a799006bfda337bc4ad0f476b8343a6e26c450b2e00fae37eb996022defb7fad"
+      }
+    },
+    {
+      "id": "pascal07",
+      "name": "Pascal07",
+      "stem": "pascal07_six_view",
+      "samples": 9963,
+      "views": 6,
+      "labels": 20,
+      "dimensions": [
+        100,
+        1000,
+        512,
+        4096,
+        4096,
+        4096
+      ],
+      "feature_names": [
+        "DenseHue.hvecs",
+        "DenseSift.hvecs",
+        "Gist.fvec",
+        "Hsv.hvecs32",
+        "Rgb.hvecs32",
+        "Lab.hvecs32"
+      ],
+      "unlabeled_rows": 0,
+      "data": {
+        "file": "pascal07_six_view.mat",
+        "bytes": 70121207,
+        "sha256": "0ec0acf6ccc378baee52f30aa5cd9ffe1d187932003f2b3da3f2f0f6781c1826"
+      },
+      "splits": [
+        {
+          "seed": 1,
+          "lmr": 0.5,
+          "fmr": 0.5,
+          "counts": [
+            6774,
+            1196,
+            1993
+          ],
+          "file": "pascal07_six_view_label_missing_rate_0.5_feature_missing_rate_0.5_seed_1.mat",
+          "bytes": 1363424,
+          "sha256": "3c4648fef02cae7f9177670f41a0a0a194667e2cb3861d3ef45a615313ad4335"
+        },
+        {
+          "seed": 2,
+          "lmr": 0.5,
+          "fmr": 0.5,
+          "counts": [
+            6774,
+            1196,
+            1993
+          ],
+          "file": "pascal07_six_view_label_missing_rate_0.5_feature_missing_rate_0.5_seed_2.mat",
+          "bytes": 1363424,
+          "sha256": "69952e85a34c40e58304dd946f65d9b609e69b9309a31fbe17a20fed5ef1e829"
+        },
+        {
+          "seed": 3,
+          "lmr": 0.5,
+          "fmr": 0.5,
+          "counts": [
+            6774,
+            1196,
+            1993
+          ],
+          "file": "pascal07_six_view_label_missing_rate_0.5_feature_missing_rate_0.5_seed_3.mat",
+          "bytes": 1363424,
+          "sha256": "fe8d6ff8a99aebed9ae2d0cb14426e70b49d78bcf8af428db6fb77e7fd1c5591"
+        }
+      ],
+      "index_zip": {
+        "file": "pascal07-index.zip",
+        "bytes": 247528,
+        "sha256": "17e5635f3ac4cf0400f97beec38b2d51b87b582e2afea504768524b473b146c5"
+      }
+    },
+    {
+      "id": "mirflickr",
+      "name": "MIRFlickr",
+      "stem": "mirflickr_six_view",
+      "samples": 25000,
+      "views": 6,
+      "labels": 38,
+      "dimensions": [
+        100,
+        1000,
+        512,
+        4096,
+        4096,
+        4096
+      ],
+      "feature_names": [
+        "DenseHue.hvecs",
+        "DenseSift.hvecs",
+        "Gist.fvec",
+        "Hsv.hvecs32",
+        "Rgb.hvecs32",
+        "Lab.hvecs32"
+      ],
+      "unlabeled_rows": 419,
+      "data": {
+        "file": "mirflickr_six_view.mat",
+        "bytes": 188312964,
+        "sha256": "0c1cb271f8a0f54cd15a2fe6ffaf0bb047f56374a42b6df81a9e6d9bcf196684"
+      },
+      "splits": [
+        {
+          "seed": 1,
+          "lmr": 0.5,
+          "fmr": 0.5,
+          "counts": [
+            17000,
+            3000,
+            5000
+          ],
+          "file": "mirflickr_six_view_label_missing_rate_0.5_feature_missing_rate_0.5_seed_1.mat",
+          "bytes": 5868616,
+          "sha256": "c0bf1b0a2f69d90d051b1a7b0585f5c56f8105921352bfb5f7b0722e27b645e8"
+        },
+        {
+          "seed": 2,
+          "lmr": 0.5,
+          "fmr": 0.5,
+          "counts": [
+            17000,
+            3000,
+            5000
+          ],
+          "file": "mirflickr_six_view_label_missing_rate_0.5_feature_missing_rate_0.5_seed_2.mat",
+          "bytes": 5868616,
+          "sha256": "1157cbc540fa8854ad067c8edbaf20c9d3ebb049693eb84a45fc9560eb6a771f"
+        },
+        {
+          "seed": 3,
+          "lmr": 0.5,
+          "fmr": 0.5,
+          "counts": [
+            17000,
+            3000,
+            5000
+          ],
+          "file": "mirflickr_six_view_label_missing_rate_0.5_feature_missing_rate_0.5_seed_3.mat",
+          "bytes": 5868616,
+          "sha256": "db96efdbfde8867cef850f81171356416fc6606ea348a0de1b722ac512e9c05c"
+        }
+      ],
+      "index_zip": {
+        "file": "mirflickr-index.zip",
+        "bytes": 893656,
+        "sha256": "0831cf4cb44727fa484e3369fc908c60e973b0fa9af50327abf265631ed6634d"
+      }
+    },
+    {
+      "id": "object",
+      "name": "OBJECT",
+      "stem": "object",
+      "samples": 6047,
+      "views": 5,
+      "labels": 31,
+      "dimensions": [
+        64,
+        225,
+        144,
+        73,
+        128
+      ],
+      "feature_names": [
+        "view_1",
+        "view_2",
+        "view_3",
+        "view_4",
+        "view_5"
+      ],
+      "unlabeled_rows": 0,
+      "data": {
+        "file": "object.mat",
+        "bytes": 25995559,
+        "sha256": "adc4083dd0f79c55a4d7ab9b9073f1e72083b9b0c670a760cdb44b8b199a4ea1"
+      },
+      "splits": [
+        {
+          "seed": 1,
+          "lmr": 0.5,
+          "fmr": 0.5,
+          "counts": [
+            4111,
+            726,
+            1210
+          ],
+          "file": "object_label_missing_rate_0.5_feature_missing_rate_0.5_seed_1.mat",
+          "bytes": 1165280,
+          "sha256": "7a5e27f91672acc301085e417991a87b7fb35ed2304dfb1b8d2d4b9f7d289b2a"
+        },
+        {
+          "seed": 2,
+          "lmr": 0.5,
+          "fmr": 0.5,
+          "counts": [
+            4111,
+            726,
+            1210
+          ],
+          "file": "object_label_missing_rate_0.5_feature_missing_rate_0.5_seed_2.mat",
+          "bytes": 1165280,
+          "sha256": "758801af86f797949693ba6e8895f6615186450977a542b4c78cbfc556c5e909"
+        },
+        {
+          "seed": 3,
+          "lmr": 0.5,
+          "fmr": 0.5,
+          "counts": [
+            4111,
+            726,
+            1210
+          ],
+          "file": "object_label_missing_rate_0.5_feature_missing_rate_0.5_seed_3.mat",
+          "bytes": 1165280,
+          "sha256": "109f334d8304f3c24d09b5d715536ea837e78469aae903df15015bed257239b0"
+        }
+      ],
+      "index_zip": {
+        "file": "object-index.zip",
+        "bytes": 189182,
+        "sha256": "cf3cc8edcf6b59b555f834656d63fb9d6509941fe687718a0a2748638def4326"
+      }
+    }
+  ]
+}
