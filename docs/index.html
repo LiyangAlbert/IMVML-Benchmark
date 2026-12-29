@@ -1,82 +1,66 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="description" content="iMVML-Bench provides precomputed features and reproducible data splits for incomplete multi-view multi-label learning on Corel5k, Pascal07, MIRFlickr and OBJECT.">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
-<link rel="canonical" href="https://liyangalbert.github.io/IMVML-Benchmark/">
-<meta property="og:title" content="iMVML-Bench · Incomplete Multi-View Multi-Label Learning">
-<meta property="og:description" content="Download precomputed features and fixed splits for Corel5k, Pascal07, MIRFlickr and OBJECT.">
-<title>iMVML-Bench · Incomplete Multi-View Multi-Label Learning</title>
-<link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css">
-<script src="theme.js"></script>
-<script src="art.js" defer></script>
-<script src="app.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Features and fixed splits for incomplete multi-view multi-label learning on Corel5k, Pascal07, MIRFlickr and OBJECT.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="canonical" href="https://liyangalbert.github.io/IMVML-Benchmark/">
+  <title>iMVML-Bench — Incomplete Multi-View Multi-Label Learning</title>
+  <link rel="icon" href="logo.svg?v=2" type="image/svg+xml">
+  <link rel="preload" href="datasets.json" as="fetch" crossorigin>
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css?v=2">
+  <script src="app.js?v=2" defer></script>
 </head>
 <body>
-<header>
- <div class="wrap nav">
-  <a class="brand" href="./"><img src="logo.svg" width="36" height="36" alt="">iMVML-Bench</a>
-  <nav>
-   <button class="navlink guide" id="guide"><i data-i="book"></i><span data-t="guide">Guide</span></button>
-   <button class="navlink" id="language" aria-label="中文"><i data-i="language"></i><span>中文</span></button>
-   <button class="square" id="theme" aria-label="Theme"><i data-i="moon"></i></button>
-   <span class="divider"></span>
-   <a class="github" href="https://github.com/LiyangAlbert/IMVML-Benchmark" aria-label="GitHub" target="_blank" rel="noopener"><i data-i="github"></i><span>GitHub</span><i data-i="external"></i></a>
-  </nav>
- </div>
-</header>
-<main class="wrap">
- <section class="intro">
-  <div class="intro-copy">
-   <a class="tag" id="tag" href="https://github.com/LiyangAlbert/IMVML-Benchmark/releases/tag/datasets-v1.0" target="_blank" rel="noopener"><i data-i="tag"></i><span data-t="version">Data release</span> v1.0<i data-i="arrow"></i></a>
-   <h1><span data-t="title1">Incomplete multi-view</span><br class="en"><span data-t="title2">multi-label learning</span></h1>
-   <p data-t="subtitle">Precomputed features and fixed splits for reproducible experiments.</p>
-  </div>
-  <div class="illustration" aria-hidden="true" id="art"></div>
- </section>
- <section id="library" class="library" hidden>
-  <div class="catalog">
-   <div class="headline">
-    <h2><span data-t="datasets">Datasets</span><small id="n"></small></h2>
-    <button class="link" id="all"><i data-i="terminal"></i><span data-t="allCommand">Batch download</span></button>
-   </div>
-   <div class="grid columns" aria-hidden="true">
-    <span data-t="dataset">Dataset</span><span data-t="samples">Samples</span><span data-t="views">Views</span><span data-t="labels">Labels</span><span data-t="size">Features</span><span></span>
-   </div>
-   <div id="rows" role="group" aria-label="Datasets"></div>
-  </div>
-  <div class="download" id="download">
-    <div class="headline"><h2 id="name"></h2><button class="link" id="details"><span data-t="details">Details</span><i data-i="diagonal"></i></button></div>
-    <div id="partition" class="partition"></div>
-    <div class="rates"><span><b data-t="viewRate">Missing views</b><strong id="fmr"></strong></span><span><b data-t="labelRate">Missing labels</b><strong id="lmr"></strong></span></div>
-    <div class="seedline"><span data-t="seed">Split seed</span><div class="segment" id="seed" role="group" aria-label="Seed"></div></div>
-    <div class="actions">
-     <a id="feature" class="button blue"><i data-i="download"></i><span><b data-t="features">Features</b><small></small></span></a>
-     <a id="index" class="button"><i data-i="download"></i><span><b data-t="index">Index</b><small></small></span></a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 16 16"><path d="M3.75 12.25 12.25 3.75m-7.5 0h7.5v7.5"/></symbol>
+    <symbol id="down" viewBox="0 0 16 16"><path d="M8 1.75v8.5m-3.5-3.5L8 10.5l3.5-3.75M2 10.5v3h12v-3"/></symbol>
+    <symbol id="copy" viewBox="0 0 16 16"><rect x="5.25" y="5.25" width="8.5" height="8.5" rx="1.6"/><path d="M2.25 10.5V4A1.75 1.75 0 0 1 4 2.25h6.5"/></symbol>
+    <symbol id="done" viewBox="0 0 16 16"><path d="m2 8 4 4 8-8"/></symbol>
+  </svg>
+  <header>
+    <img src="logo.svg?v=2" alt="" width="29" height="29">
+    <nav>
+      <a href="https://github.com/LiyangAlbert/IMVML-Benchmark#readme">Docs <svg aria-hidden="true"><use href="#external"/></svg></a>
+      <a href="https://github.com/LiyangAlbert/IMVML-Benchmark">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <h1>iMVML-Bench</h1>
+    <p>Incomplete Multi-View Multi-Label Learning</p>
+    <div id="catalog" hidden>
+      <div class="toolbar">
+        <div class="modes" role="group" aria-label="Download method">
+          <button data-mode="files" aria-pressed="true">Files</button>
+          <button data-mode="python" aria-pressed="false">Python</button>
+        </div>
+        <div class="seeds" role="group" aria-label="Index seed">
+          <span>Seed</span>
+          <button data-seed="all">All</button>
+          <button data-seed="1">1</button>
+          <button data-seed="2">2</button>
+          <button data-seed="3">3</button>
+        </div>
+      </div>
+      <table aria-label="Datasets">
+        <thead>
+          <tr><th>Dataset</th><th>Samples</th><th>Views</th><th>Labels</th>
+            <th class="files">Features (.mat)</th><th class="files" id="index-heading">Index</th>
+            <th class="python">Command</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
     </div>
-  </div>
-  <div class="cli">
-   <div class="cmd"><i data-i="terminal"></i><code id="command"></code></div>
-   <div class="cmd-tools">
-    <button id="usage" class="link" data-t="usage">Setup</button>
-    <button id="copy" class="copy"><i data-i="copy"></i><span data-t="copy">Copy command</span></button>
-   </div>
-  </div>
- </section>
- <div id="loading">Loading…</div>
- <noscript><a href="https://github.com/LiyangAlbert/IMVML-Benchmark/releases/tag/datasets-v1.0">Browse the dataset files on GitHub</a></noscript>
- <footer>
-   <span>iMVML-Bench <span class="point">·</span> <span data-t="purpose">Research use</span></span>
-   <div><button class="foot" id="license" data-t="terms">Data policy</button><a class="foot" href="datasets.json" target="_blank" rel="noopener" data-t="manifest">Manifest</a><a id="sha" class="foot">SHA-256<i data-i="external"></i></a></div>
- </footer>
-</main>
-<dialog id="modal" aria-labelledby="mt"><div class="modal-head"><h2 id="mt"></h2><button class="square" id="close" aria-label="Close"><i data-i="close"></i></button></div><div id="mb"></div></dialog>
-<div id="notice" role="status"></div>
+    <noscript><a href="https://github.com/LiyangAlbert/IMVML-Benchmark/releases/tag/datasets-v1.0">Download files</a></noscript>
+    <div id="fallback" hidden><a href="https://github.com/LiyangAlbert/IMVML-Benchmark/releases/tag/datasets-v1.0">Download files <svg aria-hidden="true"><use href="#external"/></svg></a></div>
+  </main>
+  <footer>
+    <a href="https://github.com/LiyangAlbert/IMVML-Benchmark/releases/tag/datasets-v1.0">v1.0 <svg aria-hidden="true"><use href="#external"/></svg></a>
+    <a id="cli" href="https://github.com/LiyangAlbert/IMVML-Benchmark/releases/download/datasets-v1.0/imvml-bench-cli.zip">Python CLI <svg aria-hidden="true"><use href="#down"/></svg></a>
+  </footer>
+  <span class="sr" id="status" aria-live="polite"></span>
 </body>
 </html>
