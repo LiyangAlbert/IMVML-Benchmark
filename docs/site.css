@@ -15,6 +15,7 @@
   --rule: #e6e7ea;
   --blue: #2d53e5;
   --accent: #365cf5;
+  --hover-ink: #142d9b;
   --coat: #6e7f9e;
   --star: #395ef0;
   --glow: #4666dc;
@@ -57,6 +58,7 @@ header svg.mark { width: 30px; height: 30px; stroke: none; fill: currentColor; o
   --rule: #2c2e33;
   --blue: #96adff;
   --accent: #7595ff;
+  --hover-ink: #e0ecff;
   --coat: #97abcc;
   --star: #87a4fc;
   --glow: #8ba6f0;
@@ -110,8 +112,9 @@ h1 span, footer b { color: var(--accent) }
 .figure rect {
   width: 11px; height: 11px; rx: 1.25px; pointer-events: none;
   fill: var(--gray);
-  --lit: color-mix(in srgb, var(--gray), var(--trace, #7988ab) var(--signal, 0%));
-  fill: color-mix(in srgb, var(--lit), var(--accent) var(--tint, 0%));
+  --base-light: color-mix(in srgb, var(--gray), var(--accent) var(--tint, 0%));
+  --detail-light: color-mix(in srgb, var(--trace, #7988ab), var(--hover-ink) var(--tint, 0%));
+  fill: color-mix(in srgb, var(--base-light), var(--detail-light) var(--signal, 0%));
 }
 .figure .t0 { --gray: var(--tile-0, #eff0f2) }
 .figure .t1 { --gray: var(--tile-1, #e9ebee) }

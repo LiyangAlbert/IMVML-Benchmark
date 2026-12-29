@@ -288,54 +288,72 @@ if (!location.hash && (q.value || year.value || topic.value || withCode.checked)
   });
 }
 
-// Wait for a deliberate pause. Moving across the figure does not paint a trail.
-function setupField(field) {
-  const enabled = matchMedia('(any-hover: hover) and (prefers-reduced-motion: no-preference)');
-  const rows = field.children.length;
-  const cols = field.firstElementChild.children.length;
-  let timer, anchor, tinted = [];
+// One hit area covers the whole field, including the gaps between tiles.
+function setupField(field, grid) {
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const cols = grid[0].children.length;
+  const tiles = Array.from(field.querySelectorAll('rect'), (node, i) => ({
+    node, x: i % cols, y: Math.floor(i / cols), tint: 0
+  }));
+  const radius = 2.8;
+  let pointer = null, frame = 0;
 
-  function clear() {
-    clearTimeout(timer);
-    for (const tile of tinted) tile.style.removeProperty('--tint');
-    tinted = [];
-    anchor = null;
-  }
-  function illuminate(x, y) {
-    const box = field.getBoundingClientRect();
-    if (!box.width || !box.height || !enabled.matches) return;
-    const cx = (x - box.left) / box.width * cols - .5;
-    const cy = (y - box.top) / box.height * rows - .5;
-    if (cx < -.5 || cy < -.5 || cx > cols - .5 || cy > rows - .5) return;
-    for (let r = Math.max(0, Math.ceil(cy - 2.8)); r <= Math.min(rows - 1, cy + 2.8); r++) {
-      for (let c = Math.max(0, Math.ceil(cx - 2.8)); c <= Math.min(cols - 1, cx + 2.8); c++) {
-        const weight = 1 - ((cx - c) ** 2 + (cy - r) ** 2) / 7.84;
-        if (weight <= .14) continue;
-        const tile = field.children[r].children[c];
-        tile.style.setProperty('--tint', Math.round(82 * weight ** 2) + '%');
-        tinted.push(tile);
-      }
+  function reset() {
+    pointer = null;
+    cancelAnimationFrame(frame);
+    frame = 0;
+    field.removeAttribute('data-tracking');
+    for (const tile of tiles) {
+      if (!tile.tint) continue;
+      tile.node.style.removeProperty('--tint');
+      tile.tint = 0;
     }
   }
-  field.addEventListener('pointermove', e => {
-    if (e.pointerType === 'touch' || !enabled.matches) return;
-    const x = e.clientX, y = e.clientY;
-    if (anchor && Math.hypot(x - anchor.x, y - anchor.y) < (tinted.length ? 15 : 4)) return;
-    clear();
-    anchor = {x, y};
-    timer = setTimeout(() => illuminate(x, y), 60);
-  }, {passive: true});
-  field.addEventListener('pointerleave', clear);
-  field.addEventListener('pointercancel', clear);
-  window.addEventListener('blur', clear);
-  window.addEventListener('scroll', clear, {passive: true});
-  window.addEventListener('resize', clear);
-  document.addEventListener('visibilitychange', clear);
-  enabled.addEventListener('change', clear);
+
+  // The ambient scene owns --signal and --trace. Pointer input only writes --tint.
+  function paint() {
+    frame = 0;
+    const box = field.getBoundingClientRect();
+    if (!box.width || !box.height || !pointer || !motion.matches) return reset();
+    const x = (pointer.x - box.left) / box.width;
+    const y = (pointer.y - box.top) / box.height;
+    if (x < 0 || x > 1 || y < 0 || y > 1) return reset();
+
+    const cx = x * cols - .5, cy = y * grid.length - .5;
+    if (!field.hasAttribute('data-tracking')) field.setAttribute('data-tracking', '');
+    for (const tile of tiles) {
+      const dx = cx - tile.x, dy = cy - tile.y;
+      const weight = Math.max(0, 1 - (dx * dx + dy * dy) / (radius * radius));
+      const tint = Math.round(820 * weight * weight);
+      if (tile.tint === tint) continue;
+      if (tint) tile.node.style.setProperty('--tint', tint / 10 + '%');
+      else tile.node.style.removeProperty('--tint');
+      tile.tint = tint;
+    }
+  }
+
+  function schedule() {
+    if (pointer && !frame) frame = requestAnimationFrame(paint);
+  }
+  function track(event) {
+    if (event.pointerType === 'touch' || !motion.matches) return;
+    pointer = {x: event.clientX, y: event.clientY};
+    schedule();
+  }
+
+  field.addEventListener('pointerenter', track, {passive: true});
+  field.addEventListener('pointermove', track, {passive: true});
+  field.addEventListener('pointerleave', reset);
+  field.addEventListener('pointercancel', reset);
+  window.addEventListener('scroll', schedule, {passive: true});
+  window.addEventListener('resize', schedule);
+  window.addEventListener('blur', reset);
+  document.addEventListener('visibilitychange', reset);
+  motion.addEventListener('change', reset);
 }
 
 // A shallow wave of contrast reveals the words without moving any tiles.
-function playField(field) {
+function playField(field, grid) {
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const letters = {
     M: ['#...#', '##.##', '#.#.#', '#...#', '#...#', '#...#'],
@@ -376,13 +394,13 @@ function playField(field) {
   function reveal() {
     lights = [];
     const scene = scenes[index];
-    const left = Math.round((field.firstElementChild.children.length - scene[0].length) / 2);
-    const top = Math.floor((field.children.length - scene.length) / 2);
+    const left = Math.round((grid[0].children.length - scene[0].length) / 2);
+    const top = Math.floor((grid.length - scene.length) / 2);
     const isCat = scene === cat;
     scene.forEach((line, y) => {
       [...line].forEach((pixel, x) => {
         if (pixel === '.') return;
-        const tile = field.children[top + y].children[left + x];
+        const tile = grid[top + y].children[left + x];
         const delay = isCat ? 65 * x + 48 * y : 100 * x + 90 * y + 95 * Math.sin(x / 3 - y / 2);
         const pulses = isCat ? catLight[pixel] : [[.36, 86], [.64, 86]];
         const frames = [[0, 0], ...pulses, [1, 0]].map(([offset, intensity]) => ({
@@ -414,6 +432,7 @@ function playField(field) {
 
 const field = document.querySelector('.figure');
 if (field && 'registerProperty' in CSS && CSS.supports('fill', 'color-mix(in srgb, red, blue)')) {
-  setupField(field);
-  if ('IntersectionObserver' in window && field.animate) playField(field);
+  const grid = field.querySelectorAll('g');
+  setupField(field, grid);
+  if ('IntersectionObserver' in window && field.animate) playField(field, grid);
 }
