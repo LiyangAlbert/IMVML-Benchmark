@@ -16,6 +16,7 @@
   -webkit-font-smoothing: antialiased;
 }
 * { box-sizing: border-box }
+[hidden] { display: none !important }
 body { width: min(100% - 96px, 1000px); margin: 0 auto }
 h1, p { margin: 0 }
 a, button {
@@ -29,7 +30,7 @@ a, button {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-a, button, header, nav, footer, .toolbar, .modes, .seeds {
+a, button, header, nav, footer {
   display: flex;
   align-items: center;
 }
@@ -38,46 +39,23 @@ a:hover, button:hover, a:focus-visible { color: var(--blue) }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px }
 .symbols, .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
 svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; flex: none }
-header, .toolbar, footer { justify-content: space-between }
-header { padding-top: 40px; font-weight: 500; font-size: 14px }
+header, footer { justify-content: space-between }
+.mark { width: 29px; height: 29px; fill: var(--ink); stroke: none; overflow: visible }
+header { padding-top: 36px; font-weight: 500; font-size: 14px }
 nav { gap: 31px }
 h1 {
   font-size: clamp(48px, 5.7vw, 76px);
   line-height: 1.07;
   letter-spacing: -.064em;
   font-weight: 560;
-  margin-top: clamp(36px, calc(22vh - 122px), 82px);
+  margin-top: clamp(34px, calc(18vh - 101px), 72px);
   margin-left: -.052em;
 }
 p { color: var(--gray); margin-top: 13px; font-size: clamp(17px, 1.55vw, 21px); letter-spacing: -.026em }
-.toolbar { margin: clamp(36px, calc(22vh - 122px), 82px) 0 0; border-bottom: 1px solid var(--rule) }
-.modes { gap: 28px }
-.modes button {
-  color: var(--gray);
-  position: relative;
-  height: 58px;
-  font-weight: 500;
-}
-.modes button[aria-pressed=true] { color: var(--ink) }
-.modes button[aria-pressed=true]::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 -1px;
-  height: 2px;
-  background: var(--blue);
-}
-.seeds { gap: 4px; font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums }
-.seeds span { color: var(--gray); margin-right: 12px; font-weight: 420 }
-.seeds button {
-  min-width: 31px;
-  min-height: 30px;
-  padding: 0 9px;
-  border-radius: 6px;
-  justify-content: center;
-}
-.seeds button:hover { background: #f6f6f6 }
-.seeds button[aria-pressed=true] { background: var(--ink); color: white }
-.modes button:hover { color: var(--blue) }
+#catalog { margin-top: clamp(48px, calc(19vh - 105px), 82px) }
+#catalog[aria-busy] { min-height: calc(52px + clamp(244px, 30.8vh, 296px)) }
+#catalog[aria-busy] table { visibility: hidden }
+@media (scripting: none) { #catalog { display: none } }
 table { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums }
 th, td { padding: 0; text-align: right; font-weight: 410 }
 th:first-child { text-align: left; width: 19% }
@@ -85,18 +63,41 @@ th:nth-child(2) { width: 14% }
 th:nth-child(3), th:nth-child(4) { width: 11% }
 thead th { font-size: 13px; color: var(--gray); height: 51px; font-weight: 460 }
 tr { border-bottom: 1px solid var(--rule) }
-tbody th { height: clamp(63px, 8vh, 74px); font-weight: 560; font-size: 17px; letter-spacing: -.036em }
+tbody th { height: clamp(61px, 7.7vh, 74px); font-weight: 560; font-size: 17px; letter-spacing: -.036em }
 td { color: #444447 }
 td a { font-size: 14px; font-weight: 465; color: var(--ink); gap: 11px; width: fit-content; margin-left: auto }
 td a span { display: none }
 td svg { color: var(--gray) }
-td a:hover svg, td button:hover svg { color: var(--blue) }
+td a:hover svg { color: var(--blue) }
 .selected th { color: var(--blue) }
-.command { margin-left: auto; justify-content: flex-end; text-align: left; gap: 14px; max-width: 100% }
+@media (hover: hover) {
+  tbody tr:hover th, tbody tr:focus-within th { color: var(--blue) }
+}
+#copy-run { justify-content: flex-end; min-width: 82px }
+#copy-run svg { width: 14px; height: 14px }
+#toggle svg { transform-origin: center }
+
 code { font: clamp(11.5px, 1.2vw, 13px)/1.5 "SFMono-Regular", Consolas, "Liberation Mono", monospace; letter-spacing: -.015em; overflow-wrap: anywhere }
-#catalog:not(.script) .python, .script .files { display: none }
 #fallback { margin-top: 64px }
-footer { color: var(--gray); font-size: 13px; padding: 18px 0 54px }
+#example { border-bottom: 1px solid var(--rule) }
+.example-bar, .example-title, .links, .snippet-tools { display: flex; align-items: center }
+.example-bar { min-height: 80px; justify-content: space-between }
+.example-title { color: var(--gray); gap: 16px; font-size: 13px }
+.example-title > span:first-child { border-right: 1px solid var(--rule); padding-right: 16px }
+h2 { color: var(--ink); font-size: 17px; font-weight: 560; letter-spacing: -.036em; margin: 0 }
+.links { gap: 25px; font-size: 14px; font-weight: 465 }
+#toggle[aria-expanded=true] svg { transform: rotate(180deg) }
+#commands { display: grid; grid-template-rows: 0fr }
+#commands:not([inert]) { grid-template-rows: 1fr }
+.clip { overflow: hidden; min-height: 0 }
+.snippet { margin-bottom: 22px; padding: 10px 22px 21px; background: #f7f7f8; border-radius: 8px }
+.snippet-tools { color: var(--gray); font-size: 13px; justify-content: space-between }
+.snippet-tools span[aria-hidden] { padding: 0 4px }
+pre { margin: 7px 0 0; white-space: pre-wrap; overflow-wrap: anywhere }
+pre code { line-height: 1.85 }
+pre .option { white-space: nowrap }
+.copied svg, #copy-run.copied { color: var(--blue) }
+footer { color: var(--gray); font-size: 13px; padding: 12px 0 28px }
 footer a { gap: 7px }
 footer svg { width: 14px; height: 14px }
 @media (max-width: 960px) {
@@ -105,21 +106,16 @@ footer svg { width: 14px; height: 14px }
   th:nth-child(2) { width: 13% }
   th:nth-child(3), th:nth-child(4) { width: 10% }
   td a { gap: 6px }
-  .command { gap: 8px }
 }
 @media (max-width: 720px) {
   body { width: calc(100% - 44px) }
   header { padding-top: 20px; font-size: 13px }
-  header img { width: 24px; height: 24px }
+  .mark { width: 24px; height: 24px }
   nav { gap: 22px }
   h1 { font-size: clamp(39px, 11vw, 56px); margin-top: 44px }
   p { font-size: clamp(14px, 3.8vw, 17px); margin-top: 10px }
-  .toolbar { margin-top: 34px }
-  .modes { gap: 20px }
-  .modes button { font-size: 14px; height: 52px }
-  .seeds { gap: 1px; font-size: 12px }
-  .seeds span { margin-right: 6px }
-  .seeds button { min-width: 33px; min-height: 33px; padding-inline: 8px }
+  #catalog { margin-top: 45px; border-top: 1px solid var(--rule) }
+  #catalog[aria-busy] { min-height: 428px }
   table, tbody { display: block }
   thead { display: none }
   tbody tr {
@@ -132,15 +128,23 @@ footer svg { width: 14px; height: 14px }
   tbody th:first-child { width: auto; height: auto; font-size: 17px }
   td[data-unit] { color: var(--gray); font-size: 12px; margin-left: 13px; white-space: nowrap }
   td[data-unit]::after { content: " " attr(data-unit) }
-  td.files, td.python { grid-column: 1 / -1; grid-row: 2; width: fit-content }
+  td.files { grid-column: 1 / -1; grid-row: 2; width: fit-content }
   td.files:nth-child(6) { justify-self: end }
   td a { font-size: 12px; color: var(--gray); font-weight: 400 }
   td a span { display: inline; color: var(--ink); font-size: 13px; font-weight: 500 }
   td a:hover span { color: var(--blue) }
+  .files a { min-height: 40px }
   td a svg { width: 14px; height: 14px }
-  td.python { width: 100% }
-  .command { width: 100%; justify-content: space-between; gap: 10px }
   code { font-size: 12px }
+  .example-bar { padding: 21px 0 10px; display: grid; grid-template-columns: minmax(0,1fr); gap: 7px }
+  .example-title { font-size: 12px; gap: 12px }
+  .example-title > span:first-child { padding-right: 12px }
+  .links { gap: 22px; font-size: 13px }
+  #toggle { margin-left: auto }
+  .snippet { padding: 5px 13px 15px; margin-bottom: 16px }
+  .snippet-tools { font-size: 12px }
+  pre { margin-top: 2px }
+  pre code { line-height: 1.65 }
   footer { padding: 10px 0 25px }
 }
 @media (max-width: 405px) {
@@ -149,10 +153,11 @@ footer svg { width: 14px; height: 14px }
   td a { gap: 5px }
 }
 @media (max-width: 362px) {
+  #catalog[aria-busy] { min-height: 416px }
   td[data-unit] { margin-left: 6px; letter-spacing: -.03em; font-size: 10.5px }
-  tbody th:first-child { font-size: 15px }
+  tbody th:first-child, h2 { font-size: 15px }
+  .example-title { gap: 9px }
+  .example-title > span:first-child { padding-right: 9px }
   td a { font-size: 11px; gap: 4px }
-  .modes { gap: 14px }
-  .seeds span { margin-right: 2px }
-  .seeds button { min-width: 29px }
+  td a span { font-size: 12px }
 }

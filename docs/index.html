@@ -11,18 +11,29 @@
   <link rel="icon" href="logo.svg?v=2" type="image/svg+xml">
   <link rel="preload" href="datasets.json" as="fetch" crossorigin>
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=2">
-  <script src="app.js?v=2" defer></script>
+  <link rel="stylesheet" href="site.css?v=3">
+  <link rel="stylesheet" href="motion.css?v=3">
+  <script src="app.js?v=3" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="external" viewBox="0 0 16 16"><path d="M3.75 12.25 12.25 3.75m-7.5 0h7.5v7.5"/></symbol>
     <symbol id="down" viewBox="0 0 16 16"><path d="M8 1.75v8.5m-3.5-3.5L8 10.5l3.5-3.75M2 10.5v3h12v-3"/></symbol>
     <symbol id="copy" viewBox="0 0 16 16"><rect x="5.25" y="5.25" width="8.5" height="8.5" rx="1.6"/><path d="M2.25 10.5V4A1.75 1.75 0 0 1 4 2.25h6.5"/></symbol>
+    <symbol id="chevron" viewBox="0 0 16 16"><path d="m3.5 6 4.5 4.5L12.5 6"/></symbol>
     <symbol id="done" viewBox="0 0 16 16"><path d="m2 8 4 4 8-8"/></symbol>
   </svg>
   <header>
-    <img src="logo.svg?v=2" alt="" width="29" height="29">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+      <path class="tile" d="M1 1h8v8H1z"/>
+      <path class="tile" d="M12 1h8v8h-8z"/>
+      <path class="tile" d="M1 12h8v8H1z"/>
+      <path class="tile" d="M23 12h8v8h-8z"/>
+      <path class="tile" d="M1 23h8v8H1z"/>
+      <path class="tile" d="M12 23h8v8h-8z"/>
+      <path class="tile" d="M23 23h8v8h-8z"/>
+      <path class="pixel" fill="#365cf5" d="M23 1h8v8h-8z"/>
+    </svg>
     <nav>
       <a href="https://github.com/LiyangAlbert/IMVML-Benchmark#readme">Docs <svg aria-hidden="true"><use href="#external"/></svg></a>
       <a href="https://github.com/LiyangAlbert/IMVML-Benchmark">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
@@ -31,31 +42,47 @@
   <main>
     <h1>iMVML-Bench</h1>
     <p>Incomplete Multi-View Multi-Label Learning</p>
-    <div id="catalog" hidden>
-      <div class="toolbar">
-        <div class="modes" role="group" aria-label="Download method">
-          <button data-mode="files" aria-pressed="true">Files</button>
-          <button data-mode="python" aria-pressed="false">Python</button>
-        </div>
-        <div class="seeds" role="group" aria-label="Index seed">
-          <span>Seed</span>
-          <button data-seed="all">All</button>
-          <button data-seed="1">1</button>
-          <button data-seed="2">2</button>
-          <button data-seed="3">3</button>
-        </div>
-      </div>
+    <div id="catalog" aria-busy="true">
       <table aria-label="Datasets">
         <thead>
           <tr><th>Dataset</th><th>Samples</th><th>Views</th><th>Labels</th>
-            <th class="files">Features (.mat)</th><th class="files" id="index-heading">Index</th>
-            <th class="python">Command</th></tr>
+            <th>Features (.mat)</th><th id="index-heading">Index (.zip)</th>
+          </tr>
         </thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
     <noscript><a href="https://github.com/LiyangAlbert/IMVML-Benchmark/releases/tag/datasets-v1.0">Download files</a></noscript>
     <div id="fallback" hidden><a href="https://github.com/LiyangAlbert/IMVML-Benchmark/releases/tag/datasets-v1.0">Download files <svg aria-hidden="true"><use href="#external"/></svg></a></div>
+    <section id="example" aria-labelledby="method">
+      <div class="example-bar">
+        <div class="example-title">
+          <span>Example</span>
+          <h2 id="method">LGRL on Corel5k</h2>
+          <span>ICML 2026</span>
+        </div>
+        <div class="links">
+          <a class="reference" href="https://proceedings.mlr.press/v306/li26cg.html">Paper <svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a class="reference" href="https://github.com/LiyangAlbert/LGRL">Code <svg aria-hidden="true"><use href="#external"/></svg></a>
+          <button id="toggle" aria-expanded="false" aria-controls="commands" hidden>Commands <svg aria-hidden="true"><use href="#chevron"/></svg></button>
+        </div>
+      </div>
+      <div id="commands" inert>
+        <div class="clip">
+          <div class="snippet">
+            <div class="snippet-tools">
+              <span>Python 3.10+ <span aria-hidden="true">·</span> Seed <span id="run-seed">1</span></span>
+              <button id="copy-run" aria-label="Copy LGRL commands"><span>Copy</span> <svg aria-hidden="true"><use href="#copy"/></svg></button>
+            </div>
+            <pre><code id="run">git clone https://github.com/LiyangAlbert/LGRL.git
+cd LGRL
+python -m pip install -r requirements.txt
+python train.py --dataset corel5k_six_view <span class="option">--seed 1</span>
+python evaluate.py --dataset corel5k_six_view <span class="option">--seed 1</span></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
   <footer>
     <a href="https://github.com/LiyangAlbert/IMVML-Benchmark/releases/tag/datasets-v1.0">v1.0 <svg aria-hidden="true"><use href="#external"/></svg></a>
