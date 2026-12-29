@@ -19,7 +19,7 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 MANIFEST = Path(__file__).resolve().parent / "docs" / "datasets.json"
-RELEASES = "https://github.com/LiyangAlbert/IMVML-Benchmark/releases/download/"
+RELEASES = "https://github.com/RowanLi/IMVML-Benchmark/releases/download/"
 CHUNK = 1024 * 1024
 ATTEMPTS = 3
 
@@ -177,7 +177,7 @@ def transfer(url, part, size):
     offset = part.stat().st_size if part.exists() else 0
     if offset >= size:
         return
-    headers = {"User-Agent": "iMVML-Bench/1.1", "Accept-Encoding": "identity"}
+    headers = {"User-Agent": "iMVML-Bench/1.2", "Accept-Encoding": "identity"}
     if offset:
         headers["Range"] = f"bytes={offset}-"
     with urlopen(Request(url, headers=headers), timeout=60) as response:

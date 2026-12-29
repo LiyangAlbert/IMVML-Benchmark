@@ -2,7 +2,7 @@
 
 **Incomplete Multi-View Multi-Label Learning**
 
-[Browse datasets](https://liyangalbert.github.io/IMVML-Benchmark/) · [Download script](https://github.com/LiyangAlbert/IMVML-Benchmark/releases/download/datasets-v1.1/imvml-bench-cli.zip) · [Data release](https://github.com/LiyangAlbert/IMVML-Benchmark/releases/tag/datasets-v1.1) · [File manifest](docs/datasets.json)
+[Browse datasets](https://rowanli.github.io/IMVML-Benchmark/) · [Download script](https://github.com/RowanLi/IMVML-Benchmark/releases/download/datasets-v1.2/imvml-bench-cli.zip) · [Data release](https://github.com/RowanLi/IMVML-Benchmark/releases/tag/datasets-v1.1) · [File manifest](docs/datasets.json)
 
 Six datasets with precomputed features, binary labels and **552 fixed splits**. Each dataset includes 92 splits across 26 combinations of missing training labels and missing views.
 
@@ -10,18 +10,18 @@ Six datasets with precomputed features, binary labels and **552 fixed splits**. 
 
 | Dataset | Samples | Views | Labels | Train / Val / Test | Features (.mat) | Index (.zip) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [Corel5k](https://liyangalbert.github.io/IMVML-Benchmark/?dataset=corel5k) | 4,999 | 6 | 260 | 3,399 / 600 / 1,000 | [26.1 MiB](https://github.com/LiyangAlbert/IMVML-Benchmark/releases/download/datasets-v1.0/corel5k_six_view.mat) | [18.4 MiB](https://github.com/LiyangAlbert/IMVML-Benchmark/releases/download/datasets-v1.1/corel5k-index.zip) |
-| [Pascal07](https://liyangalbert.github.io/IMVML-Benchmark/?dataset=pascal07) | 9,963 | 6 | 20 | 6,774 / 1,196 / 1,993 | [66.9 MiB](https://github.com/LiyangAlbert/IMVML-Benchmark/releases/download/datasets-v1.0/pascal07_six_view.mat) | [5.9 MiB](https://github.com/LiyangAlbert/IMVML-Benchmark/releases/download/datasets-v1.1/pascal07-index.zip) |
-| [MIRFlickr](https://liyangalbert.github.io/IMVML-Benchmark/?dataset=mirflickr) | 25,000 | 6 | 38 | 17,000 / 3,000 / 5,000 | [179.6 MiB](https://github.com/LiyangAlbert/IMVML-Benchmark/releases/download/datasets-v1.0/mirflickr_six_view.mat) | [20.4 MiB](https://github.com/LiyangAlbert/IMVML-Benchmark/releases/download/datasets-v1.1/mirflickr-index.zip) |
-| [OBJECT](https://liyangalbert.github.io/IMVML-Benchmark/?dataset=object) | 6,047 | 5 | 31 | 4,111 / 726 / 1,210 | [24.8 MiB](https://github.com/LiyangAlbert/IMVML-Benchmark/releases/download/datasets-v1.0/object.mat) | [4.4 MiB](https://github.com/LiyangAlbert/IMVML-Benchmark/releases/download/datasets-v1.1/object-index.zip) |
-| [ESPGame](https://liyangalbert.github.io/IMVML-Benchmark/?dataset=espgame) | 20,770 | 6 | 268 | 14,123 / 2,493 / 4,154 | [106.2 MiB](https://github.com/LiyangAlbert/IMVML-Benchmark/releases/download/datasets-v1.1/espgame_six_view.mat) | [77.9 MiB](https://github.com/LiyangAlbert/IMVML-Benchmark/releases/download/datasets-v1.1/espgame-index.zip) |
-| [IAPRTC12](https://liyangalbert.github.io/IMVML-Benchmark/?dataset=iaprtc12) | 19,627 | 6 | 291 | 13,345 / 2,356 / 3,926 | [123.3 MiB](https://github.com/LiyangAlbert/IMVML-Benchmark/releases/download/datasets-v1.1/iaprtc12_six_view.mat) | [79.4 MiB](https://github.com/LiyangAlbert/IMVML-Benchmark/releases/download/datasets-v1.1/iaprtc12-index.zip) |
+| [Corel5k](https://rowanli.github.io/IMVML-Benchmark/?dataset=corel5k) | 4,999 | 6 | 260 | 3,399 / 600 / 1,000 | [26.1 MiB](https://github.com/RowanLi/IMVML-Benchmark/releases/download/datasets-v1.0/corel5k_six_view.mat) | [18.4 MiB](https://github.com/RowanLi/IMVML-Benchmark/releases/download/datasets-v1.1/corel5k-index.zip) |
+| [Pascal07](https://rowanli.github.io/IMVML-Benchmark/?dataset=pascal07) | 9,963 | 6 | 20 | 6,774 / 1,196 / 1,993 | [66.9 MiB](https://github.com/RowanLi/IMVML-Benchmark/releases/download/datasets-v1.0/pascal07_six_view.mat) | [5.9 MiB](https://github.com/RowanLi/IMVML-Benchmark/releases/download/datasets-v1.1/pascal07-index.zip) |
+| [MIRFlickr](https://rowanli.github.io/IMVML-Benchmark/?dataset=mirflickr) | 25,000 | 6 | 38 | 17,000 / 3,000 / 5,000 | [179.6 MiB](https://github.com/RowanLi/IMVML-Benchmark/releases/download/datasets-v1.0/mirflickr_six_view.mat) | [20.4 MiB](https://github.com/RowanLi/IMVML-Benchmark/releases/download/datasets-v1.1/mirflickr-index.zip) |
+| [OBJECT](https://rowanli.github.io/IMVML-Benchmark/?dataset=object) | 6,047 | 5 | 31 | 4,111 / 726 / 1,210 | [24.8 MiB](https://github.com/RowanLi/IMVML-Benchmark/releases/download/datasets-v1.0/object.mat) | [4.4 MiB](https://github.com/RowanLi/IMVML-Benchmark/releases/download/datasets-v1.1/object-index.zip) |
+| [ESPGame](https://rowanli.github.io/IMVML-Benchmark/?dataset=espgame) | 20,770 | 6 | 268 | 14,123 / 2,493 / 4,154 | [106.2 MiB](https://github.com/RowanLi/IMVML-Benchmark/releases/download/datasets-v1.1/espgame_six_view.mat) | [77.9 MiB](https://github.com/RowanLi/IMVML-Benchmark/releases/download/datasets-v1.1/espgame-index.zip) |
+| [IAPRTC12](https://rowanli.github.io/IMVML-Benchmark/?dataset=iaprtc12) | 19,627 | 6 | 291 | 13,345 / 2,356 / 3,926 | [123.3 MiB](https://github.com/RowanLi/IMVML-Benchmark/releases/download/datasets-v1.1/iaprtc12_six_view.mat) | [79.4 MiB](https://github.com/RowanLi/IMVML-Benchmark/releases/download/datasets-v1.1/iaprtc12-index.zip) |
 
 For manual setup, save the feature MAT file in `data/` and extract the Index ZIP at the project root. Each ZIP contains all 92 splits for one dataset under `Index/<stem>/`.
 
 ## Download with Python
 
-Extract the [Python CLI](https://github.com/LiyangAlbert/IMVML-Benchmark/releases/download/datasets-v1.1/imvml-bench-cli.zip) and open a terminal in the folder containing `download.py`. Keep `docs/datasets.json` in its original location. The script uses only the Python 3.9+ standard library.
+Extract the [Python CLI](https://github.com/RowanLi/IMVML-Benchmark/releases/download/datasets-v1.2/imvml-bench-cli.zip) and open a terminal in the folder containing `download.py`. Keep `docs/datasets.json` in its original location. The script uses only the Python 3.9+ standard library.
 
 The following command downloads Corel5k features and one split with 50% missing labels and 50% missing views.
 
@@ -77,20 +77,20 @@ Each split covers every sample exactly once. Every sample retains at least one v
 
 ## Example · LGRL on Corel5k
 
-[LGRL (ICML 2026)](https://github.com/LiyangAlbert/LGRL) includes Corel5k features and the split used below. Run these commands in a fresh Python 3.10+ environment. Both missing rates default to 0.5.
+[LGRL (ICML 2026)](https://github.com/RowanLi/LGRL) includes Corel5k features and the split used below. Run these commands in a fresh Python 3.10+ environment. Both missing rates default to 0.5.
 
 ```bash
-git clone https://github.com/LiyangAlbert/LGRL.git
+git clone https://github.com/RowanLi/LGRL.git
 cd LGRL
 python -m pip install -r requirements.txt
 python train.py --dataset corel5k_six_view --seed 1
 python evaluate.py --dataset corel5k_six_view --seed 1
 ```
 
-See the [data loader](https://github.com/LiyangAlbert/LGRL/blob/main/MLdateset.py) for the input format and the [paper](https://proceedings.mlr.press/v306/li26cg.html) for the method.
+See the [data loader](https://github.com/RowanLi/LGRL/blob/main/MLdateset.py) for the input format and the [paper](https://proceedings.mlr.press/v306/li26cg.html) for the method.
 
 ## Attribution and licensing
 
-Please cite the original datasets and any methods you use. For reproducibility, report the [data release](https://github.com/LiyangAlbert/IMVML-Benchmark/releases/tag/datasets-v1.1), dataset, missing rates and seeds.
+Please cite the original datasets and any methods you use. For reproducibility, report the [data release](https://github.com/RowanLi/IMVML-Benchmark/releases/tag/datasets-v1.1), dataset, missing rates and seeds.
 
 The [MIT license](LICENSE) covers the repository code. The datasets and derived features remain subject to their original terms and are provided for academic research only. Contact the original rights holders about redistribution or commercial use. The bundled Inter font is distributed under the [SIL Open Font License](docs/fonts/OFL.txt).
