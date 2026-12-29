@@ -10,9 +10,9 @@
   <link rel="canonical" href="https://liyangalbert.github.io/IMVML-Benchmark/">
   <link rel="icon" href="logo.svg?v=2" type="image/svg+xml">
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=747b111f542d">
-  <link rel="stylesheet" href="motion.css?v=bda18788a8ba">
-  <script src="app.js?v=692d6cbfa09d" defer></script>
+  <link rel="stylesheet" href="site.css?v=b23f5b5200ba">
+  <link rel="stylesheet" href="motion.css?v=4cdc602987e0">
+  <script src="app.js?v=066ea894bfa2" defer></script>
 </head>
 <body>
   <a class="skip" href="#methods">Skip to methods</a>
@@ -51,126 +51,21 @@
         <p class="subtitle">Incomplete Multi-View Multi-Label Learning</p>
         <p class="primer">Color, texture and shape offer different views of an image. A model combines these views to predict labels such as <em>sky</em>, <em>water</em> and <em>boat</em>, even when some views or training labels are missing.</p>
       </div>
-      <svg class="figure" viewBox="0 0 382 212" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
-<defs>
-    <linearGradient id="surface" x1="0" y1="0" x2="1" y2=".7">
-      <stop stop-color="#fff" stop-opacity=".99"/><stop offset="1" stop-color="#f7f9ff" stop-opacity=".9"/>
-    </linearGradient>
-    <linearGradient id="wire"><stop stop-color="#aab3c9"/><stop offset="1" stop-color="#557aff"/></linearGradient>
-    <linearGradient id="active" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7795ff"/><stop offset="1" stop-color="#315afa"/></linearGradient>
-    <g id="matrix">
-<rect x="9" y="9" width="13" height="13" rx="2"/>
-<rect x="26" y="9" width="13" height="13" rx="2"/>
-<rect x="43" y="9" width="13" height="13" rx="2"/>
-<rect x="60" y="9" width="13" height="13" rx="2"/>
-<rect x="77" y="9" width="13" height="13" rx="2"/>
-<rect x="94" y="9" width="13" height="13" rx="2"/>
-<rect x="9" y="26" width="13" height="13" rx="2"/>
-<rect x="26" y="26" width="13" height="13" rx="2"/>
-<rect x="43" y="26" width="13" height="13" rx="2"/>
-<rect x="60" y="26" width="13" height="13" rx="2"/>
-<rect x="77" y="26" width="13" height="13" rx="2"/>
-<rect x="94" y="26" width="13" height="13" rx="2"/>
-<rect x="9" y="43" width="13" height="13" rx="2"/>
-<rect x="26" y="43" width="13" height="13" rx="2"/>
-<rect x="43" y="43" width="13" height="13" rx="2"/>
-<rect x="60" y="43" width="13" height="13" rx="2"/>
-<rect x="77" y="43" width="13" height="13" rx="2"/>
-<rect x="94" y="43" width="13" height="13" rx="2"/>
-<rect x="9" y="60" width="13" height="13" rx="2"/>
-<rect x="26" y="60" width="13" height="13" rx="2"/>
-<rect x="43" y="60" width="13" height="13" rx="2"/>
-<rect x="60" y="60" width="13" height="13" rx="2"/>
-<rect x="77" y="60" width="13" height="13" rx="2"/>
-<rect x="94" y="60" width="13" height="13" rx="2"/>
-<rect x="9" y="77" width="13" height="13" rx="2"/>
-<rect x="26" y="77" width="13" height="13" rx="2"/>
-<rect x="43" y="77" width="13" height="13" rx="2"/>
-<rect x="60" y="77" width="13" height="13" rx="2"/>
-<rect x="77" y="77" width="13" height="13" rx="2"/>
-<rect x="94" y="77" width="13" height="13" rx="2"/>
-<rect x="9" y="94" width="13" height="13" rx="2"/>
-<rect x="26" y="94" width="13" height="13" rx="2"/>
-<rect x="43" y="94" width="13" height="13" rx="2"/>
-<rect x="60" y="94" width="13" height="13" rx="2"/>
-<rect x="77" y="94" width="13" height="13" rx="2"/>
-<rect x="94" y="94" width="13" height="13" rx="2"/>
-</g></defs>
-<g stroke="#e2e6ee" stroke-width=".85" stroke-dasharray="2.5 4"><path d="m3 75 165-62m-154 177 161-60m-54 78 157-59M100 99l162-60"/></g>
-<path d="M94 80C210 80 220 105 279 105" stroke="url(#wire)" stroke-width="1"/>
-<path d="M166 107H279" stroke="url(#wire)" stroke-width="1"/>
-<path d="M234 140C258 140 253 105 279 105" stroke="url(#wire)" stroke-width="1"/>
-<path d="M279 105C310 105 298 49 341 49" stroke="#7997fd" stroke-width="1"/>
-<path d="M279 105C310 105 298 49 341 49" class="flow flow-0" stroke="#305eff" pathLength="100" stroke-width="2"/>
-<rect x="348" y="42" width="14" height="14" rx="3" fill="url(#active)" stroke="#365efa"/>
-<path d="M279 105C310 105 298 77 341 77" stroke="#dbe1eb" stroke-width="1"/>
-<rect x="348" y="70" width="14" height="14" rx="3" fill="#f2f4fa" stroke="#d3d9e3"/>
-<path d="M279 105C310 105 298 105 341 105" stroke="#7997fd" stroke-width="1"/>
-<path d="M279 105C310 105 298 105 341 105" class="flow flow-2" stroke="#305eff" pathLength="100" stroke-width="2"/>
-<rect x="348" y="98" width="14" height="14" rx="3" fill="url(#active)" stroke="#365efa"/>
-<path d="M279 105C310 105 298 133 341 133" stroke="#7997fd" stroke-width="1"/>
-<path d="M279 105C310 105 298 133 341 133" class="flow flow-3" stroke="#305eff" pathLength="100" stroke-width="2"/>
-<rect x="348" y="126" width="14" height="14" rx="3" fill="url(#active)" stroke="#365efa"/>
-<path d="M279 105C310 105 298 161 341 161" stroke="#dbe1eb" stroke-width="1"/>
-<rect x="348" y="154" width="14" height="14" rx="3" fill="#f2f4fa" stroke="#d3d9e3"/>
-<circle cx="279" cy="105" r="10" fill="#fff" stroke="#c7d2fc"/><circle class="focus-point" cx="279" cy="105" r="4.5" fill="#365cf5"/>
-<g class="plane layer0"><g transform="matrix(.78 -.36 0 .8 12 62)">
-<rect width="116" height="116" rx="10" fill="url(#surface)" stroke="#bac4d9" stroke-width="1.1"/>
-<use href="#matrix" fill="#e9edf5"/>
-<rect x="9" y="9" width="13" height="13" rx="2" fill="url(#active)"/>
-<rect x="60" y="9" width="13" height="13" rx="2" fill="#c7cfdf"/>
-<rect x="94" y="9" width="13" height="13" rx="2" fill="#c7cfdf"/>
-<rect x="26" y="26" width="13" height="13" rx="2" fill="url(#active)"/>
-<rect x="43" y="26" width="13" height="13" rx="2" fill="#c7cfdf"/>
-<rect x="94" y="26" width="13" height="13" rx="2" fill="#c7cfdf"/>
-<rect x="26" y="43" width="13" height="13" rx="2" fill="url(#active)"/>
-<rect x="77" y="43" width="13" height="13" rx="2" fill="#c7cfdf"/>
-<rect x="26" y="60" width="13" height="13" rx="2" fill="url(#active)"/>
-<rect x="94" y="60" width="13" height="13" rx="2" fill="#c7cfdf"/>
-<rect x="77" y="77" width="13" height="13" rx="2" fill="#c7cfdf"/>
-<rect x="94" y="77" width="13" height="13" rx="2" fill="#c7cfdf"/>
-<rect x="60" y="94" width="13" height="13" rx="2" fill="#c7cfdf"/>
-</g></g>
-<g class="plane layer1"><g transform="matrix(.78 -.36 0 .8 76 87)">
-<rect width="116" height="116" rx="10" fill="url(#surface)" stroke="#bac4d9" stroke-width="1.1"/>
-<use href="#matrix" fill="#ecf1fa"/>
-<rect x="9" y="9" width="13" height="13" rx="2" fill="#b4c5fa"/>
-<rect x="26" y="9" width="13" height="13" rx="2" fill="url(#active)"/>
-<rect x="77" y="9" width="13" height="13" rx="2" fill="#b4c5fa"/>
-<rect x="77" y="26" width="13" height="13" rx="2" fill="#b4c5fa"/>
-<rect x="26" y="43" width="13" height="13" rx="2" fill="url(#active)"/>
-<rect x="60" y="43" width="13" height="13" rx="2" fill="url(#active)"/>
-<rect x="9" y="60" width="13" height="13" rx="2" fill="url(#active)"/>
-<rect x="26" y="60" width="13" height="13" rx="2" fill="#b4c5fa"/>
-<rect x="94" y="60" width="13" height="13" rx="2" fill="#b4c5fa"/>
-<rect x="43" y="77" width="13" height="13" rx="2" fill="url(#active)"/>
-<rect x="77" y="77" width="13" height="13" rx="2" fill="#b4c5fa"/>
-<rect x="9" y="94" width="13" height="13" rx="2" fill="#b4c5fa"/>
-<rect x="43" y="94" width="13" height="13" rx="2" fill="#b4c5fa"/>
-<rect x="94" y="94" width="13" height="13" rx="2" fill="#b4c5fa"/>
-</g></g>
-<g class="plane layer2"><g transform="matrix(.78 -.36 0 .8 140 112)">
-<rect width="116" height="116" rx="10" fill="url(#surface)" stroke="#bac4d9" stroke-width="1.1"/>
-<use href="#matrix" fill="#e4eafa"/>
-<rect x="26" y="9" width="13" height="13" rx="2" fill="#a7bcfe"/>
-<rect x="60" y="9" width="13" height="13" rx="2" fill="url(#active)"/>
-<rect x="77" y="9" width="13" height="13" rx="2" fill="#a7bcfe"/>
-<rect x="9" y="26" width="13" height="13" rx="2" fill="#a7bcfe"/>
-<rect x="43" y="26" width="13" height="13" rx="2" fill="url(#active)"/>
-<rect x="60" y="26" width="13" height="13" rx="2" fill="#a7bcfe"/>
-<rect x="26" y="43" width="13" height="13" rx="2" fill="url(#active)"/>
-<rect x="77" y="43" width="13" height="13" rx="2" fill="url(#active)"/>
-<rect x="94" y="43" width="13" height="13" rx="2" fill="#a7bcfe"/>
-<rect x="9" y="60" width="13" height="13" rx="2" fill="#a7bcfe"/>
-<rect x="43" y="60" width="13" height="13" rx="2" fill="url(#active)"/>
-<rect x="60" y="60" width="13" height="13" rx="2" fill="url(#active)"/>
-<rect x="9" y="77" width="13" height="13" rx="2" fill="#a7bcfe"/>
-<rect x="60" y="77" width="13" height="13" rx="2" fill="#a7bcfe"/>
-<rect x="94" y="77" width="13" height="13" rx="2" fill="url(#active)"/>
-<rect x="26" y="94" width="13" height="13" rx="2" fill="url(#active)"/>
-<rect x="77" y="94" width="13" height="13" rx="2" fill="#a7bcfe"/>
-</g></g>
-</svg>
+      <svg class="figure" viewBox="0 0 400 208" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(0 3)"><rect x="3" fill="#d7dade"/><rect x="19" fill="#d7dade"/><rect x="35" fill="#d7dade"/><rect x="51" fill="#f0f1f3"/><rect x="67" fill="#e9ebee"/><rect x="83" fill="#cdd0d6"/><rect x="99" fill="#e9ebee"/><rect x="115" fill="#e9ebee"/><rect x="131" fill="#f0f1f3"/><rect x="147" fill="#e9ebee"/><rect x="163" fill="#cdd0d6"/><rect x="179" fill="#d7dade"/><rect x="195" fill="#c0c4cb"/><rect x="211" fill="#c0c4cb"/><rect x="227" fill="#d7dade"/><rect x="243" fill="#f0f1f3"/><rect x="259" fill="#d7dade"/><rect x="275" fill="#e1e3e7"/><rect x="291" fill="#e9ebee"/><rect x="307" fill="#cdd0d6"/><rect x="323" fill="#f0f1f3"/><rect x="339" fill="#d7dade"/><rect x="355" fill="#f0f1f3"/><rect x="371" fill="#f0f1f3"/><rect x="387" fill="#e9ebee"/></g>
+        <g transform="translate(0 19)"><rect x="3" fill="#e9ebee"/><rect x="19" fill="#e9ebee"/><rect x="35" fill="#e9ebee"/><rect x="51" fill="#e9ebee"/><rect x="67" fill="#e1e3e7"/><rect x="83" fill="#cdd0d6"/><rect x="99" fill="#e1e3e7"/><rect x="115" fill="#e1e3e7"/><rect x="131" fill="#e9ebee"/><rect x="147" fill="#f0f1f3"/><rect x="163" fill="#d7dade"/><rect x="179" fill="#b0b4be"/><rect x="195" fill="#d7dade"/><rect x="211" fill="#cdd0d6"/><rect x="227" fill="#cdd0d6"/><rect x="243" fill="#d7dade"/><rect x="259" fill="#d7dade"/><rect x="275" fill="#e1e3e7"/><rect x="291" fill="#d7dade"/><rect x="307" fill="#f0f1f3"/><rect x="323" fill="#f0f1f3"/><rect x="339" fill="#d7dade"/><rect x="355" fill="#e1e3e7"/><rect x="371" fill="#e1e3e7"/><rect x="387" fill="#f0f1f3"/></g>
+        <g transform="translate(0 35)"><rect x="3" fill="#f0f1f3"/><rect x="19" fill="#e1e3e7"/><rect x="35" fill="#e9ebee"/><rect x="51" fill="#e9ebee"/><rect x="67" fill="#d7dade"/><rect x="83" fill="#d7dade"/><rect x="99" fill="#d7dade"/><rect x="115" fill="#d7dade"/><rect x="131" fill="#d7dade"/><rect x="147" fill="#e1e3e7"/><rect x="163" fill="#cdd0d6"/><rect x="179" fill="#d7dade"/><rect x="195" fill="#d7dade"/><rect x="211" fill="#cdd0d6"/><rect x="227" fill="#d7dade"/><rect x="243" fill="#cdd0d6"/><rect x="259" fill="#e9ebee"/><rect x="275" fill="#a4a8b3"/><rect x="291" fill="#cdd0d6"/><rect x="307" fill="#b0b4be"/><rect x="323" fill="#d7dade"/><rect x="339" fill="#e9ebee"/><rect x="355" fill="#e1e3e7"/><rect x="371" fill="#d7dade"/><rect x="387" fill="#e9ebee"/></g>
+        <g transform="translate(0 51)"><rect x="3" fill="#e9ebee"/><rect x="19" fill="#e9ebee"/><rect x="35" fill="#d7dade"/><rect x="51" fill="#c0c4cb"/><rect x="67" fill="#d7dade"/><rect x="83" fill="#c0c4cb"/><rect x="99" fill="#d7dade"/><rect x="115" fill="#d7dade"/><rect x="131" fill="#c0c4cb"/><rect x="147" fill="#b0b4be"/><rect x="163" fill="#d7dade"/><rect x="179" fill="#d7dade"/><rect x="195" fill="#f0f1f3"/><rect x="211" fill="#c0c4cb"/><rect x="227" fill="#e1e3e7"/><rect x="243" fill="#e9ebee"/><rect x="259" fill="#cdd0d6"/><rect x="275" fill="#cdd0d6"/><rect x="291" fill="#cdd0d6"/><rect x="307" fill="#cdd0d6"/><rect x="323" fill="#a4a8b3"/><rect x="339" fill="#cdd0d6"/><rect x="355" fill="#cdd0d6"/><rect x="371" fill="#e1e3e7"/><rect x="387" fill="#d7dade"/></g>
+        <g transform="translate(0 67)"><rect x="3" fill="#e9ebee"/><rect x="19" fill="#d7dade"/><rect x="35" fill="#e1e3e7"/><rect x="51" fill="#e1e3e7"/><rect x="67" fill="#cdd0d6"/><rect x="83" fill="#b0b4be"/><rect x="99" fill="#cdd0d6"/><rect x="115" fill="#c0c4cb"/><rect x="131" fill="#cdd0d6"/><rect x="147" fill="#e9ebee"/><rect x="163" fill="#e1e3e7"/><rect x="179" fill="#d7dade"/><rect x="195" fill="#d7dade"/><rect x="211" fill="#e1e3e7"/><rect x="227" fill="#e1e3e7"/><rect x="243" fill="#f0f1f3"/><rect x="259" fill="#cdd0d6"/><rect x="275" fill="#cdd0d6"/><rect x="291" fill="#d7dade"/><rect x="307" fill="#cdd0d6"/><rect x="323" fill="#cdd0d6"/><rect x="339" fill="#cdd0d6"/><rect x="355" fill="#cdd0d6"/><rect x="371" fill="#e1e3e7"/><rect x="387" fill="#e1e3e7"/></g>
+        <g transform="translate(0 83)"><rect x="3" fill="#e1e3e7"/><rect x="19" fill="#e1e3e7"/><rect x="35" fill="#e1e3e7"/><rect x="51" fill="#c0c4cb"/><rect x="67" fill="#a4a8b3"/><rect x="83" fill="#cdd0d6"/><rect x="99" fill="#c0c4cb"/><rect x="115" fill="#c0c4cb"/><rect x="131" fill="#d7dade"/><rect x="147" fill="#cdd0d6"/><rect x="163" fill="#cdd0d6"/><rect x="179" fill="#cdd0d6" class="ink"/><rect x="195" fill="#d7dade" class="ink"/><rect x="211" fill="#cdd0d6" class="spark"/><rect x="227" fill="#e1e3e7"/><rect x="243" fill="#cdd0d6"/><rect x="259" fill="#cdd0d6"/><rect x="275" fill="#d7dade"/><rect x="291" fill="#cdd0d6"/><rect x="307" fill="#c0c4cb"/><rect x="323" fill="#d7dade"/><rect x="339" fill="#cdd0d6"/><rect x="355" fill="#e1e3e7"/><rect x="371" fill="#e1e3e7"/><rect x="387" fill="#f0f1f3"/></g>
+        <g transform="translate(0 99)"><rect x="3" fill="#c0c4cb"/><rect x="19" fill="#d7dade"/><rect x="35" fill="#e1e3e7"/><rect x="51" fill="#d7dade"/><rect x="67" fill="#cdd0d6"/><rect x="83" fill="#d7dade"/><rect x="99" fill="#e9ebee"/><rect x="115" fill="#e1e3e7"/><rect x="131" fill="#e1e3e7"/><rect x="147" fill="#cdd0d6"/><rect x="163" fill="#d7dade"/><rect x="179" fill="#d7dade" class="ink"/><rect x="195" fill="#cdd0d6" class="gap"/><rect x="211" fill="#cdd0d6" class="ink"/><rect x="227" fill="#cdd0d6"/><rect x="243" fill="#d7dade"/><rect x="259" fill="#d7dade"/><rect x="275" fill="#d7dade"/><rect x="291" fill="#d7dade"/><rect x="307" fill="#d7dade"/><rect x="323" fill="#e9ebee"/><rect x="339" fill="#cdd0d6"/><rect x="355" fill="#e9ebee"/><rect x="371" fill="#f0f1f3"/><rect x="387" fill="#d7dade"/></g>
+        <g transform="translate(0 115)"><rect x="3" fill="#d7dade"/><rect x="19" fill="#b0b4be"/><rect x="35" fill="#d7dade"/><rect x="51" fill="#d7dade"/><rect x="67" fill="#b0b4be"/><rect x="83" fill="#d7dade"/><rect x="99" fill="#f0f1f3"/><rect x="115" fill="#f0f1f3"/><rect x="131" fill="#d7dade"/><rect x="147" fill="#c0c4cb"/><rect x="163" fill="#d7dade"/><rect x="179" fill="#cdd0d6" class="ink"/><rect x="195" fill="#d7dade" class="ink"/><rect x="211" fill="#d7dade" class="ink"/><rect x="227" fill="#cdd0d6"/><rect x="243" fill="#c0c4cb"/><rect x="259" fill="#b0b4be"/><rect x="275" fill="#d7dade"/><rect x="291" fill="#e9ebee"/><rect x="307" fill="#d7dade"/><rect x="323" fill="#e9ebee"/><rect x="339" fill="#e9ebee"/><rect x="355" fill="#f0f1f3"/><rect x="371" fill="#e9ebee"/><rect x="387" fill="#e9ebee"/></g>
+        <g transform="translate(0 131)"><rect x="3" fill="#e1e3e7"/><rect x="19" fill="#c0c4cb"/><rect x="35" fill="#cdd0d6"/><rect x="51" fill="#c0c4cb"/><rect x="67" fill="#c0c4cb"/><rect x="83" fill="#d7dade"/><rect x="99" fill="#e1e3e7"/><rect x="115" fill="#e1e3e7"/><rect x="131" fill="#e1e3e7"/><rect x="147" fill="#cdd0d6"/><rect x="163" fill="#d7dade"/><rect x="179" fill="#d7dade"/><rect x="195" fill="#d7dade"/><rect x="211" fill="#c0c4cb"/><rect x="227" fill="#cdd0d6"/><rect x="243" fill="#d7dade"/><rect x="259" fill="#e1e3e7"/><rect x="275" fill="#c0c4cb"/><rect x="291" fill="#cdd0d6"/><rect x="307" fill="#e1e3e7"/><rect x="323" fill="#e1e3e7"/><rect x="339" fill="#d7dade"/><rect x="355" fill="#e1e3e7"/><rect x="371" fill="#e9ebee"/><rect x="387" fill="#e1e3e7"/></g>
+        <g transform="translate(0 147)"><rect x="3" fill="#e1e3e7"/><rect x="19" fill="#e9ebee"/><rect x="35" fill="#cdd0d6"/><rect x="51" fill="#cdd0d6"/><rect x="67" fill="#d7dade"/><rect x="83" fill="#e9ebee"/><rect x="99" fill="#d7dade"/><rect x="115" fill="#cdd0d6"/><rect x="131" fill="#c0c4cb"/><rect x="147" fill="#cdd0d6"/><rect x="163" fill="#d7dade"/><rect x="179" fill="#cdd0d6"/><rect x="195" fill="#cdd0d6"/><rect x="211" fill="#e9ebee"/><rect x="227" fill="#e1e3e7"/><rect x="243" fill="#d7dade"/><rect x="259" fill="#cdd0d6"/><rect x="275" fill="#e1e3e7"/><rect x="291" fill="#d7dade"/><rect x="307" fill="#d7dade"/><rect x="323" fill="#e1e3e7"/><rect x="339" fill="#e9ebee"/><rect x="355" fill="#e1e3e7"/><rect x="371" fill="#d7dade"/><rect x="387" fill="#d7dade"/></g>
+        <g transform="translate(0 163)"><rect x="3" fill="#f0f1f3"/><rect x="19" fill="#f0f1f3"/><rect x="35" fill="#e1e3e7"/><rect x="51" fill="#e1e3e7"/><rect x="67" fill="#e1e3e7"/><rect x="83" fill="#e1e3e7"/><rect x="99" fill="#d7dade"/><rect x="115" fill="#cdd0d6"/><rect x="131" fill="#b0b4be"/><rect x="147" fill="#e1e3e7"/><rect x="163" fill="#c0c4cb"/><rect x="179" fill="#d7dade"/><rect x="195" fill="#c0c4cb"/><rect x="211" fill="#e9ebee"/><rect x="227" fill="#e1e3e7"/><rect x="243" fill="#d7dade"/><rect x="259" fill="#d7dade"/><rect x="275" fill="#e9ebee"/><rect x="291" fill="#d7dade"/><rect x="307" fill="#cdd0d6"/><rect x="323" fill="#cdd0d6"/><rect x="339" fill="#cdd0d6"/><rect x="355" fill="#f0f1f3"/><rect x="371" fill="#d7dade"/><rect x="387" fill="#d7dade"/></g>
+        <g transform="translate(0 179)"><rect x="3" fill="#f0f1f3"/><rect x="19" fill="#f0f1f3"/><rect x="35" fill="#e9ebee"/><rect x="51" fill="#e9ebee"/><rect x="67" fill="#e9ebee"/><rect x="83" fill="#cdd0d6"/><rect x="99" fill="#c0c4cb"/><rect x="115" fill="#d7dade"/><rect x="131" fill="#cdd0d6"/><rect x="147" fill="#c0c4cb"/><rect x="163" fill="#f0f1f3"/><rect x="179" fill="#cdd0d6"/><rect x="195" fill="#e1e3e7"/><rect x="211" fill="#f0f1f3"/><rect x="227" fill="#e9ebee"/><rect x="243" fill="#e9ebee"/><rect x="259" fill="#d7dade"/><rect x="275" fill="#cdd0d6"/><rect x="291" fill="#f0f1f3"/><rect x="307" fill="#d7dade"/><rect x="323" fill="#d7dade"/><rect x="339" fill="#e9ebee"/><rect x="355" fill="#d7dade"/><rect x="371" fill="#e1e3e7"/><rect x="387" fill="#cdd0d6"/></g>
+        <g transform="translate(0 195)"><rect x="3" fill="#f0f1f3"/><rect x="19" fill="#e9ebee"/><rect x="35" fill="#e1e3e7"/><rect x="51" fill="#e1e3e7"/><rect x="67" fill="#f0f1f3"/><rect x="83" fill="#d7dade"/><rect x="99" fill="#d7dade"/><rect x="115" fill="#e9ebee"/><rect x="131" fill="#d7dade"/><rect x="147" fill="#d7dade"/><rect x="163" fill="#cdd0d6"/><rect x="179" fill="#c0c4cb"/><rect x="195" fill="#d7dade"/><rect x="211" fill="#e1e3e7"/><rect x="227" fill="#e9ebee"/><rect x="243" fill="#cdd0d6"/><rect x="259" fill="#e9ebee"/><rect x="275" fill="#f0f1f3"/><rect x="291" fill="#e1e3e7"/><rect x="307" fill="#f0f1f3"/><rect x="323" fill="#e1e3e7"/><rect x="339" fill="#e1e3e7"/><rect x="355" fill="#cdd0d6"/><rect x="371" fill="#d7dade"/><rect x="387" fill="#d7dade"/></g>
+      </svg>
     </section>
     <section id="datasets" aria-labelledby="data-title">
       <div class="section-head">
@@ -260,17 +155,48 @@ python evaluate.py --dataset corel5k_six_view <span class="option">--seed 1</spa
           <input id="q" type="search" autocomplete="off" placeholder="Search methods, papers or authors" aria-label="Search methods, papers, authors or venues">
           <kbd aria-hidden="true">/</kbd>
         </label>
-        <label class="select"><select id="topic" aria-label="Topic">
-          <option value="">All topics</option>
-          <option value="incomplete">Missing data</option>
-          <option value="partial">Candidate labels</option>
-          <option value="complete">General learning</option>
-          <option value="features">Feature selection</option>
-          <option value="other">Extensions</option>
-        </select><svg aria-hidden="true"><use href="#chevron"/></svg></label>
-        <label class="select"><select id="year" aria-label="Publication year"><option value="">All years</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2009</option></select><svg aria-hidden="true"><use href="#chevron"/></svg></label>
+        <div class="filters">
+          <div class="picker">
+            <select id="topic" aria-label="Topic" hidden>
+              <option value="">All topics</option>
+              <option value="incomplete">Missing data</option>
+              <option value="partial">Candidate labels</option>
+              <option value="complete">General learning</option>
+              <option value="features">Feature selection</option>
+              <option value="other">Extensions</option>
+            </select>
+            <button id="topic-button" class="trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="topic-menu">
+              <span></span><svg aria-hidden="true"><use href="#chevron"/></svg>
+            </button>
+            <div id="topic-menu" class="menu" role="menu" aria-label="Topic" hidden></div>
+          </div>
+          <div class="picker">
+            <select id="year" aria-label="Publication year" hidden>
+              <option value="">All years</option>
+              <option>2026</option>
+              <option>2025</option>
+              <option>2024</option>
+              <option>2023</option>
+              <option>2022</option>
+              <option>2021</option>
+              <option>2020</option>
+              <option>2019</option>
+              <option>2018</option>
+              <option>2017</option>
+              <option>2016</option>
+              <option>2015</option>
+              <option>2014</option>
+              <option>2013</option>
+              <option>2012</option>
+              <option>2009</option>
+            </select>
+            <button id="year-button" class="trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="year-menu">
+              <span></span><svg aria-hidden="true"><use href="#chevron"/></svg>
+            </button>
+            <div id="year-menu" class="menu" role="menu" aria-label="Publication year" hidden></div>
+          </div>
+        </div>
         <label class="check"><input id="with-code" type="checkbox"><span><svg aria-hidden="true"><use href="#done"/></svg></span>With code</label>
-        <a class="return" href="#top" aria-label="Back to top"><svg aria-hidden="true"><use href="#top-arrow"/></svg></a>
       </div>
       <div class="filtered" hidden><span id="matches"></span><button id="reset">Clear filters <svg aria-hidden="true"><use href="#close"/></svg></button></div>
       <p class="sr" role="status" id="results"></p>

@@ -48,7 +48,11 @@ h1 span, footer b { color: var(--accent) }
 .subtitle { margin-top: 11px; letter-spacing: -.033em; font-weight: 470; font-size: clamp(17px,1.82vw,23px) }
 .primer { color: #616571; margin-top: 20px; line-height: 1.65; font-size: clamp(14px,1.17vw,16px); max-width: 568px; text-wrap: pretty }
 .primer em { color: #424753; font-style: normal }
-.figure { width: 36%; height: auto; overflow: visible; margin: 0 .25% 0 0; flex: none }
+.figure { width: 37%; height: auto; flex: none; overflow: visible; user-select: none; -webkit-tap-highlight-color: transparent }
+.figure rect { width: 10px; height: 10px; rx: .65px; transform-box: fill-box; transform-origin: center; pointer-events: none }
+.figure .ink { fill: #60646e }
+.figure .spark { fill: var(--accent) }
+.figure .gap { opacity: 0 }
 h2 { font-size: 27px; letter-spacing: -.047em; font-weight: 570; line-height: 1.2 }
 h2 small { display: inline-block; vertical-align: super; margin-left: .12em; color: var(--muted); font-weight: 460; font-size: 13px; letter-spacing: -.014em }
 .links { gap: 24px; font-weight: 490; font-size: 14px }
@@ -90,7 +94,7 @@ pre code { font: 13px/1.85 ui-monospace, Consolas, monospace; letter-spacing: -.
 pre .option { white-space: nowrap }
 #copy-run.copied { color: var(--blue) }
 #methods { margin-top: clamp(56px,6vw,88px); min-height: calc(100vh - 90px); min-height: calc(100svh - 90px) }
-.tools { gap: 24px; position: sticky; top: 0; padding: 18px 0; z-index: 3; background: #fff; border-bottom: 1px solid var(--rule); font-size: 13px; font-weight: 480 }
+.tools { gap: 20px; position: sticky; top: 0; padding: 18px 0; z-index: 3; background: #fff; border-bottom: 1px solid var(--rule); font-size: 13px; font-weight: 480 }
 .find { padding: 0 13px; flex: 1; min-width: 0; height: 42px; background: var(--quiet); border-radius: 9px; display: flex; align-items: center; gap: 9px; color: var(--muted) }
 .find input { width: 100%; min-width: 0; font-size: 14px; font-weight: 420; outline: none; height: 100%; color: var(--ink) }
 .find input::placeholder { color: var(--muted); opacity: 1 }
@@ -98,20 +102,47 @@ pre .option { white-space: nowrap }
 .find:focus-within { box-shadow: 0 0 0 1.5px var(--accent); color: var(--blue); background: white }
 .find:focus-within kbd, .find:has(input:not(:placeholder-shown)) kbd { display: none }
 kbd { border: 1px solid #d9dce1; font: 12px/18px Inter, sans-serif; min-width: 19px; text-align: center; border-radius: 4px }
-.select, .check { display: inline-flex; align-items: center; white-space: nowrap; gap: 7px; position: relative; cursor: pointer; min-height: 40px }
-.select select { height: 40px; padding-right: 19px; appearance: none; -webkit-appearance: none; width: 80px }
-#topic { width: 92px }
-@supports (field-sizing: content) { .select select, #topic { field-sizing: content; width: auto !important } }
-.select svg { pointer-events: none; position: absolute; right: 0; stroke-width: 1.6 }
-.select:hover, .check:hover, .select:has(select.active) { color: var(--blue) }
-option { color: var(--ink); background: #fff }
+.filters, .check { display: flex; align-items: center; white-space: nowrap }
+.filters { height: 42px; border-radius: 9px; background: var(--quiet) }
+.filters::before { content: ''; width: 1px; height: 16px; background: #dcdfe6; order: 1 }
+.picker { position: relative; min-width: 0 }
+.picker:last-child { order: 2 }
+.trigger { padding: 0 14px; gap: 10px; height: 42px; justify-content: space-between; border-radius: 9px }
+.trigger svg { color: var(--muted); stroke-width: 1.6; width: 14px; height: 14px }
+.trigger.active, .trigger[aria-expanded=true], .check:hover { color: var(--blue) }
+.trigger:is(.active, [aria-expanded=true], :hover) svg { color: currentColor }
+.trigger[aria-expanded=true] svg { transform: rotate(180deg) }
+#year-button { min-width: 108px; font-variant-numeric: tabular-nums }
+.menu {
+  z-index: 1; position: absolute; top: calc(100% + 7px); width: 206px;
+  display: grid; padding: 6px; gap: 2px; overflow-y: auto; overscroll-behavior: contain;
+  background: #fff; border-radius: 13px; border: 1px solid var(--rule);
+  box-shadow: 0 2px 5px #14192505, 0 10px 28px -6px #14192521;
+}
+.menu.above { top: auto; bottom: calc(100% + 7px) }
+.menu button {
+  border-radius: 7px; min-height: 36px; padding: 0 11px; position: relative;
+  justify-content: space-between; font-weight: 455; text-align: left;
+}
+.menu button:first-child { grid-column: 1/-1; margin-bottom: 7px }
+.menu button:first-child::after {
+  content: ''; position: absolute; bottom: -5px; height: 1px; left: 9px; right: 9px; background: var(--rule)
+}
+.menu button svg { visibility: hidden; stroke-width: 1.95 }
+.menu button[aria-checked=true] { color: var(--blue); font-weight: 540 }
+.menu button[aria-checked=true] svg { visibility: visible }
+.menu button:focus-visible { outline-offset: -2px }
+.menu button:focus-visible, .menu button:hover { background: var(--quiet); color: var(--ink) }
+.menu button[aria-checked=true]:is(:focus-visible,:hover) { color: var(--blue) }
+#year-menu { width: min(264px, 100vw - 24px); grid-template-columns: repeat(4, 1fr); gap: 3px; font-variant-numeric: tabular-nums }
+#year-menu button:not(:first-child) { justify-content: center; padding: 0 4px }
+#year-menu button:not(:first-child)[aria-checked=true] { background: var(--accent); color: #fff; outline-color: white }
+.check { position: relative; gap: 8px; cursor: pointer; min-height: 42px }
 .check input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer }
 .check span { width: 15px; height: 15px; border: 1.3px solid #a4a8b0; border-radius: 4px; display: grid; place-items: center }
 .check svg { color: white; width: 13px; height: 13px; stroke-width: 2.35 }
 .check input:checked + span { background: var(--accent); border-color: var(--accent) }
 .check input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px }
-.return { min-width: 32px; justify-content: center; color: var(--muted) }
-.return svg { width: 17px; height: 17px }
 .filtered { border-bottom: 1px solid var(--rule); min-height: 43px; font-size: 13px; color: var(--muted) }
 #reset { font-size: 13px; color: var(--blue) }
 #papers { list-style: none }
@@ -190,13 +221,20 @@ footer b { font-weight: inherit }
   pre { margin-top: 2px }
   pre code { font-size: 12px }
   #methods { margin-top: 40px }
-  .tools { display: grid; grid-template-columns: auto auto 1fr auto; column-gap: 16px; row-gap: 5px; font-size: 13px; padding: 12px 0 2px }
+  .tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; row-gap: 9px; font-size: 13px; padding: 12px 0 10px }
   .find { grid-column: 1/-1 }
   .find input { font-size: 16px }
   .find input::placeholder { font-size: 14px }
   .check { justify-self: end }
-  .return { min-width: 24px }
-  #papers li { display: grid; grid-template-columns: 1fr auto; padding: 17px 0 20px; row-gap: 7px; align-items: center; scroll-margin-top: 110px }
+  .filters { width: fit-content; max-width: 100% }
+  .picker:first-child { flex: 1; min-width: 0 }
+  .picker:last-child { flex: none }
+  .trigger { padding: 0 11px; gap: 6px; width: 100% }
+  .trigger span { text-overflow: ellipsis; overflow: hidden }
+  #year-button { min-width: 95px }
+  .menu { font-size: 14px }
+  .menu button { min-height: 40px }
+  #papers li { display: grid; grid-template-columns: 1fr auto; padding: 17px 0 20px; row-gap: 7px; align-items: center; scroll-margin-top: 128px }
   .meta { flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: 3px 11px }
   .meta strong { font-size: 15px }
   .meta span { font-size: 12px }
@@ -211,10 +249,12 @@ footer b { font-weight: inherit }
   .intro { margin-top: 32px }
   td[data-unit] { margin-left: 9px; font-size: 11.5px }
   .files a, .files a.legacy { gap: 5px }
-  .tools { column-gap: 9px; font-size: 12px }
-  .select svg { width: 13px }
-  .select select { padding-right: 15px }
-  .return { min-width: 20px }
+  .tools { column-gap: 10px; font-size: 12px }
+  .filters { width: 100% }
+  .trigger { gap: 4px; padding: 0 9px }
+  .trigger svg { width: 13px; height: 13px }
+  .check { gap: 6px }
+  #year-button { min-width: 86px }
 }
 @media(max-width: 375px) {
   body { width: calc(100% - 32px) }
@@ -225,18 +265,20 @@ footer b { font-weight: inherit }
   .files a span, .files a.legacy span { font-size: 12px }
   .files a svg { width: 12px; height: 12px }
   .tools { column-gap: 8px }
-  .return, a.return { display: none }
-  .tools { grid-template-columns: auto auto 1fr }
+  .trigger { padding: 0 7px }
+  #year-button { min-width: 80px }
   footer a:first-child { display: none }
 }
 @media(max-width: 346px) {
   .tools { font-size: 11.5px; column-gap: 6px }
   .check { gap: 4px }
+  .trigger { padding: 0 6px; gap: 2px }
+  #year-button { min-width: 76px }
   .files a svg { display: none }
   .example-title { gap: 9px }
 }
 
 #papers a, #reset { scroll-margin-top: 104px }
 @media (max-width: 760px) {
-  #papers a, #reset { scroll-margin-top: 124px }
+  #papers a, #reset { scroll-margin-top: 133px }
 }

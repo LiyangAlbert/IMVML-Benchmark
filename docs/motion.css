@@ -45,28 +45,20 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes pass {
-    0%, 23% { stroke-dashoffset: 16; opacity: 0 }
-    28% { opacity: 1 }
-    55%, 100% { stroke-dashoffset: -100; opacity: 0 }
-  }
-  @keyframes layer {
-    0%, 12%, 75%, 100% { transform: translateY(0) }
-    44% { transform: translateY(-4px) }
-  }
-  .figure .plane { animation: layer 7.8s cubic-bezier(.42,0,.25,1) infinite }
-  .figure .layer1 { animation-delay: 380ms }
-  .figure .layer2 { animation-delay: 760ms }
-  .figure .flow { stroke-dasharray: 14 112; stroke-linecap: round; animation: pass 7.8s ease-in-out infinite both }
-  .figure .flow-2 { animation-delay: .24s }
-  .figure .flow-3 { animation-delay: .55s }
   tbody tr:nth-child(5) { animation-delay: .16s }
   tbody tr:nth-child(6) { animation-delay: .2s }
   @media (hover:hover) {
-    .return:hover svg { transform: translateY(-2px) }
     .paper:hover svg { transform: translate(1px, -1px) }
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .flow { display: none }
+@media (prefers-reduced-motion: no-preference) {
+  .menu { animation: reveal 145ms ease-out }
+  @keyframes reveal { from { opacity: 0; transform: translateY(-3px) } }
+  .menu button { transition: color 120ms, background-color 120ms }
+  .figure rect {
+    transition: fill 420ms ease-out, opacity 300ms ease-out, transform 550ms cubic-bezier(.2,.9,.27,1.3);
+  }
+  .figure.awake rect:is(.gap, .spark, .ink) {
+    transition-duration: 115ms, 130ms, 175ms;
+  }
 }
