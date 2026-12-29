@@ -11,14 +11,15 @@
     from { opacity: 0; transform: translateY(5px) }
     to { opacity: 1; transform: none }
   }
-  h1, main > p, tbody tr { animation: enter 440ms cubic-bezier(.22,.7,.2,1) backwards }
-  main > p { animation-delay: 55ms }
+  h1, .subtitle, .primer, tbody tr { animation: enter 440ms cubic-bezier(.22,.7,.2,1) backwards }
+  .subtitle { animation-delay: 55ms }
+  .primer { animation-delay: 90ms }
   tbody tr { animation-duration: 330ms }
   tbody tr:nth-child(2) { animation-delay: 40ms }
   tbody tr:nth-child(3) { animation-delay: 80ms }
   tbody tr:nth-child(4) { animation-delay: 120ms }
 
-  a, button, a svg, button svg, tbody th { transition: color 160ms, transform 220ms ease-out }
+  a, button, a svg:not(.mark), button svg, tbody th, .meta strong { transition: color 160ms, transform 220ms ease-out }
   a:active svg, button:active svg { transform: scale(.87) }
   #commands { transition: grid-template-rows 320ms cubic-bezier(.22,.75,.28,1) }
   #commands .snippet { transition: opacity 210ms, transform 260ms ease-out }
@@ -42,4 +43,30 @@
     .mark:hover .tile:nth-child(6) { transform: translateY(2px) }
     .mark:hover .tile:nth-child(7) { transform: translate(2px,2px) }
   }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes pass {
+    0%, 23% { stroke-dashoffset: 16; opacity: 0 }
+    28% { opacity: 1 }
+    55%, 100% { stroke-dashoffset: -100; opacity: 0 }
+  }
+  @keyframes layer {
+    0%, 12%, 75%, 100% { transform: translateY(0) }
+    44% { transform: translateY(-4px) }
+  }
+  .figure .plane { animation: layer 7.8s cubic-bezier(.42,0,.25,1) infinite }
+  .figure .layer1 { animation-delay: 380ms }
+  .figure .layer2 { animation-delay: 760ms }
+  .figure .flow { stroke-dasharray: 14 112; stroke-linecap: round; animation: pass 7.8s ease-in-out infinite both }
+  .figure .flow-2 { animation-delay: .24s }
+  .figure .flow-3 { animation-delay: .55s }
+  tbody tr:nth-child(5) { animation-delay: .16s }
+  tbody tr:nth-child(6) { animation-delay: .2s }
+  @media (hover:hover) {
+    .return:hover svg { transform: translateY(-2px) }
+    .paper:hover svg { transform: translate(1px, -1px) }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow { display: none }
 }
