@@ -15,6 +15,9 @@
   --rule: #e6e7ea;
   --blue: #2d53e5;
   --accent: #365cf5;
+  --coat: #6e7f9e;
+  --star: #395ef0;
+  --glow: #4666dc;
   --quiet: #f6f7f9;
   font: 15px/1.5 Inter, "Helvetica Neue", Arial, sans-serif;
   letter-spacing: -.019em;
@@ -54,6 +57,9 @@ header svg.mark { width: 30px; height: 30px; stroke: none; fill: currentColor; o
   --rule: #2c2e33;
   --blue: #96adff;
   --accent: #7595ff;
+  --coat: #97abcc;
+  --star: #87a4fc;
+  --glow: #8ba6f0;
   --on-accent: #0d162e;
   --quiet: #1e2024;
   --panel: #222428;

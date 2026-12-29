@@ -323,7 +323,7 @@ function setupField(field) {
     if (anchor && Math.hypot(x - anchor.x, y - anchor.y) < (tinted.length ? 15 : 4)) return;
     clear();
     anchor = {x, y};
-    timer = setTimeout(() => illuminate(x, y), 125);
+    timer = setTimeout(() => illuminate(x, y), 60);
   }, {passive: true});
   field.addEventListener('pointerleave', clear);
   field.addEventListener('pointercancel', clear);
@@ -348,9 +348,29 @@ function playField(field) {
     O: ['.##.', '#..#', '#..#', '#..#', '#..#', '.##.'],
     E: ['####', '#...', '###.', '#...', '#...', '####']
   };
-  const smile = ['.##...ww.', '.##...##.', '.........', '#.......#', '.#.....#.', '..#####..'];
+  const cat = [
+    '.......................',
+    '.......#.....#....+....',
+    '.......##...##...+*+...',
+    '.......#######....+....',
+    '.......#######.........',
+    '........#####..........',
+    '.........###...........',
+    '...tt...#####..........',
+    '..#..t.#######.........',
+    '..##...#######.........',
+    '...##########..........',
+    '.......................'
+  ];
+  // Each pair sets the time and intensity of a highlight within the scene.
+  const catLight = {
+    '#': [[.32, 94], [.49, 100], [.68, 94]],
+    't': [[.29, 93], [.45, 43], [.63, 99], [.73, 76]],
+    '+': [[.30, 88], [.47, 22], [.65, 100]],
+    '*': [[.28, 100], [.45, 70], [.63, 100]]
+  };
   const word = text => letters[text[0]].map((_, row) => [...text].map(key => letters[key][row]).join('.'));
-  const scenes = [word('MVML'), smile, word('DATA'), word('CODE')];
+  const scenes = [word('MVML'), cat, word('DATA'), word('CODE')];
   let index = 0, visible = false, timer, lights = [];
 
   function reveal() {
@@ -358,16 +378,20 @@ function playField(field) {
     const scene = scenes[index];
     const left = Math.round((field.firstElementChild.children.length - scene[0].length) / 2);
     const top = Math.floor((field.children.length - scene.length) / 2);
-    const peak = scene === smile ? '96%' : '86%';
-    const key = (offset, value) => ({offset, '--signal': value, easing: 'ease-in-out'});
+    const isCat = scene === cat;
     scene.forEach((line, y) => {
       [...line].forEach((pixel, x) => {
         if (pixel === '.') return;
         const tile = field.children[top + y].children[left + x];
-        const delay = pixel === 'w' ? 720 : 100 * x + 90 * y + 95 * Math.sin(x / 3 - y / 2);
-        const frames = [key(0, '0%'), key(.36, peak)];
-        if (pixel === 'w') frames.push(key(.46, peak), key(.50, '0%'), key(.53, '0%'), key(.58, peak));
-        frames.push(key(.64, peak), key(1, '0%'));
+        const delay = isCat ? 65 * x + 48 * y : 100 * x + 90 * y + 95 * Math.sin(x / 3 - y / 2);
+        const pulses = isCat ? catLight[pixel] : [[.36, 86], [.64, 86]];
+        const frames = [[0, 0], ...pulses, [1, 0]].map(([offset, intensity]) => ({
+          offset, '--signal': intensity + '%', easing: 'ease-in-out'
+        }));
+        if (isCat) {
+          const color = pixel === '*' ? 'var(--star)' : pixel === '+' ? 'var(--glow)' : 'var(--coat)';
+          for (const frame of frames) frame['--trace'] = color;
+        }
         lights.push(tile.animate(frames, {duration: 7200, delay}));
       });
     });

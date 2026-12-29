@@ -57,7 +57,7 @@
   .menu { animation: reveal 145ms ease-out }
   @keyframes reveal { from { opacity: 0; transform: translateY(-3px) } }
   .menu button { transition: color 120ms, background-color 120ms }
-  .figure rect { transition: --tint 330ms ease-out }
+  .figure rect { transition: --tint 165ms ease-out }
 }
 @property --tint { syntax: '<percentage>'; initial-value: 0%; inherits: false }
 @property --signal { syntax: '<percentage>'; initial-value: 0%; inherits: false }
