@@ -293,17 +293,24 @@ function setupField(field, grid) {
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const cols = grid[0].children.length;
   const tiles = Array.from(field.querySelectorAll('rect'), (node, i) => ({
-    node, x: i % cols, y: Math.floor(i / cols), tint: 0
+    node, x: i % cols, y: Math.floor(i / cols), tint: 0, trail: 0
   }));
   const radius = 2.8;
-  let pointer = null, frame = 0;
+  const fadeMs = 310;
+  let pointer = null, previous = null, frame = 0;
+
+  function intensity(dx, dy) {
+    const weight = Math.max(0, 1 - (dx * dx + dy * dy) / (radius * radius));
+    return weight * weight;
+  }
 
   function reset() {
-    pointer = null;
+    pointer = previous = null;
     cancelAnimationFrame(frame);
     frame = 0;
     field.removeAttribute('data-tracking');
     for (const tile of tiles) {
+      tile.trail = 0;
       if (!tile.tint) continue;
       tile.node.style.removeProperty('--tint');
       tile.tint = 0;
@@ -311,7 +318,7 @@ function setupField(field, grid) {
   }
 
   // The ambient scene owns --signal and --trace. Pointer input only writes --tint.
-  function paint() {
+  function paint(now) {
     frame = 0;
     const box = field.getBoundingClientRect();
     if (!box.width || !box.height || !pointer || !motion.matches) return reset();
@@ -320,16 +327,34 @@ function setupField(field, grid) {
     if (x < 0 || x > 1 || y < 0 || y > 1) return reset();
 
     const cx = x * cols - .5, cy = y * grid.length - .5;
+    const elapsed = previous ? now - previous.time : 0;
+    const vx = previous ? cx - previous.x : 0;
+    const vy = previous ? cy - previous.y : 0;
+    const distance2 = vx * vx + vy * vy;
+    // A scroll or resize can reposition the field without a pointer sweep.
+    const sweep = distance2 > 0 && previous.pointer !== pointer;
+    previous = {x: cx, y: cy, time: now, pointer};
+    let fading = false;
+
     if (!field.hasAttribute('data-tracking')) field.setAttribute('data-tracking', '');
     for (const tile of tiles) {
       const dx = cx - tile.x, dy = cy - tile.y;
-      const weight = Math.max(0, 1 - (dx * dx + dy * dy) / (radius * radius));
-      const tint = Math.round(820 * weight * weight);
+      const spot = Math.round(820 * intensity(dx, dy));
+
+      // Sample the segment between frames so quick sweeps leave a continuous trace.
+      const along = sweep ? Math.min(1, Math.max(0, (dx * vx + dy * vy) / distance2)) : 0;
+      const passed = intensity(dx - along * vx, dy - along * vy);
+      tile.trail = Math.max(passed, tile.trail - elapsed / fadeMs);
+      // A narrower, dimmer wake never delays or adds brightness to the current spot.
+      const trail = Math.round(340 * tile.trail * tile.trail);
+      if (trail > spot) fading = true;
+      const tint = Math.max(spot, trail);
       if (tile.tint === tint) continue;
       if (tint) tile.node.style.setProperty('--tint', tint / 10 + '%');
       else tile.node.style.removeProperty('--tint');
       tile.tint = tint;
     }
+    if (fading) schedule();
   }
 
   function schedule() {

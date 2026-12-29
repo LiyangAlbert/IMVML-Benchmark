@@ -57,8 +57,8 @@
   .menu { animation: reveal 145ms ease-out }
   @keyframes reveal { from { opacity: 0; transform: translateY(-3px) } }
   .menu button { transition: color 120ms, background-color 120ms }
-  /* Fade only on exit. During a sweep each frame uses the latest pointer position. */
-  .figure:not([data-tracking]) rect { transition: --tint 135ms ease-out }
+  /* Only fade the entire spot when leaving the grid. */
+  .figure:not([data-tracking]) rect { transition: --tint 195ms ease-out }
 }
 @property --tint { syntax: '<percentage>'; initial-value: 0%; inherits: false }
 @property --signal { syntax: '<percentage>'; initial-value: 0%; inherits: false }
