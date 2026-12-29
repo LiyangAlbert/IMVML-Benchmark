@@ -307,12 +307,12 @@ function setupField(field) {
     const cx = (x - box.left) / box.width * cols - .5;
     const cy = (y - box.top) / box.height * rows - .5;
     if (cx < -.5 || cy < -.5 || cx > cols - .5 || cy > rows - .5) return;
-    for (let r = Math.max(0, Math.ceil(cy - 2.2)); r <= Math.min(rows - 1, cy + 2.2); r++) {
-      for (let c = Math.max(0, Math.ceil(cx - 2.2)); c <= Math.min(cols - 1, cx + 2.2); c++) {
-        const weight = 1 - ((cx - c) ** 2 + (cy - r) ** 2) / 4.84;
+    for (let r = Math.max(0, Math.ceil(cy - 2.8)); r <= Math.min(rows - 1, cy + 2.8); r++) {
+      for (let c = Math.max(0, Math.ceil(cx - 2.8)); c <= Math.min(cols - 1, cx + 2.8); c++) {
+        const weight = 1 - ((cx - c) ** 2 + (cy - r) ** 2) / 7.84;
         if (weight <= .14) continue;
         const tile = field.children[r].children[c];
-        tile.style.setProperty('--tint', Math.round(37 * weight ** 2) + '%');
+        tile.style.setProperty('--tint', Math.round(82 * weight ** 2) + '%');
         tinted.push(tile);
       }
     }
@@ -323,7 +323,7 @@ function setupField(field) {
     if (anchor && Math.hypot(x - anchor.x, y - anchor.y) < (tinted.length ? 15 : 4)) return;
     clear();
     anchor = {x, y};
-    timer = setTimeout(() => illuminate(x, y), 170);
+    timer = setTimeout(() => illuminate(x, y), 125);
   }, {passive: true});
   field.addEventListener('pointerleave', clear);
   field.addEventListener('pointercancel', clear);
@@ -333,5 +333,63 @@ function setupField(field) {
   document.addEventListener('visibilitychange', clear);
   enabled.addEventListener('change', clear);
 }
+
+// A shallow wave of contrast reveals the words without moving any tiles.
+function playField(field) {
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const letters = {
+    M: ['#...#', '##.##', '#.#.#', '#...#', '#...#', '#...#'],
+    V: ['#...#', '#...#', '#...#', '#...#', '.#.#.', '..#..'],
+    L: ['#..', '#..', '#..', '#..', '#..', '###'],
+    D: ['###.', '#..#', '#..#', '#..#', '#..#', '###.'],
+    A: ['.##.', '#..#', '#..#', '####', '#..#', '#..#'],
+    T: ['#####', '..#..', '..#..', '..#..', '..#..', '..#..'],
+    C: ['.###', '#...', '#...', '#...', '#...', '.###'],
+    O: ['.##.', '#..#', '#..#', '#..#', '#..#', '.##.'],
+    E: ['####', '#...', '###.', '#...', '#...', '####']
+  };
+  const smile = ['.##...ww.', '.##...##.', '.........', '#.......#', '.#.....#.', '..#####..'];
+  const word = text => letters[text[0]].map((_, row) => [...text].map(key => letters[key][row]).join('.'));
+  const scenes = [word('MVML'), smile, word('DATA'), word('CODE')];
+  let index = 0, visible = false, timer, lights = [];
+
+  function reveal() {
+    lights = [];
+    const scene = scenes[index];
+    const left = Math.round((field.firstElementChild.children.length - scene[0].length) / 2);
+    const top = Math.floor((field.children.length - scene.length) / 2);
+    const peak = scene === smile ? '96%' : '86%';
+    const key = (offset, value) => ({offset, '--signal': value, easing: 'ease-in-out'});
+    scene.forEach((line, y) => {
+      [...line].forEach((pixel, x) => {
+        if (pixel === '.') return;
+        const tile = field.children[top + y].children[left + x];
+        const delay = pixel === 'w' ? 720 : 100 * x + 90 * y + 95 * Math.sin(x / 3 - y / 2);
+        const frames = [key(0, '0%'), key(.36, peak)];
+        if (pixel === 'w') frames.push(key(.46, peak), key(.50, '0%'), key(.53, '0%'), key(.58, peak));
+        frames.push(key(.64, peak), key(1, '0%'));
+        lights.push(tile.animate(frames, {duration: 7200, delay}));
+      });
+    });
+    index = (index + 1) % scenes.length;
+    timer = setTimeout(reveal, 10200);
+  }
+  function sync() {
+    clearTimeout(timer);
+    lights.forEach(light => light.cancel());
+    lights = [];
+    if (visible && !document.hidden && motion.matches) timer = setTimeout(reveal, 650);
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  }).observe(field);
+  document.addEventListener('visibilitychange', sync);
+  motion.addEventListener('change', sync);
+}
+
 const field = document.querySelector('.figure');
-if (field && 'registerProperty' in CSS && CSS.supports('fill', 'color-mix(in srgb, red, blue)')) setupField(field);
+if (field && 'registerProperty' in CSS && CSS.supports('fill', 'color-mix(in srgb, red, blue)')) {
+  setupField(field);
+  if ('IntersectionObserver' in window && field.animate) playField(field);
+}
